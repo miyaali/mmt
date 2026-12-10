@@ -106,6 +106,12 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;p
 td select{min-height:36px;padding:4px 8px;font-size:14px;width:auto}
 @media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{border:0;padding:3px 0;display:flow-root}.stack td::before{content:attr(data-l);float:left;width:7.5em;color:var(--muted);font-size:12px}}
 .sec{margin-top:26px}
+.ruta{border:2px solid var(--ink);border-radius:18px;padding:18px;background:var(--card);display:flex;flex-direction:column;gap:8px}.ruta h3{margin:0}.ruta .lvl{font-size:14px;color:var(--muted);margin:0}
+.ruta ul{list-style:none;margin:4px 0;padding:0;display:grid;gap:6px}.ruta li label{display:flex;gap:10px;align-items:flex-start;font-weight:500;font-size:14px;cursor:pointer}.ruta input[type=checkbox]{width:20px;height:20px;min-height:0;flex:none;margin-top:1px;accent-color:var(--acc)}
+.ruta .pb{height:8px;background:var(--lav);border-radius:6px;overflow:hidden}.ruta .pb i{display:block;height:100%;background:var(--acc)}
+.ruta .next{font-size:14px;background:var(--lav);border-radius:12px;padding:10px 12px;margin:0}
+.forma{margin:0;padding-left:18px;display:grid;gap:10px}.forma li span{display:block;font-size:13px;color:var(--muted)}
+.redbtn{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:48px;padding:0 16px;border:1px solid var(--line);border-radius:14px;text-decoration:none;font-weight:700;background:var(--bg)}.redbtn:hover{border-color:var(--acc)}
 .mes{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:6px;align-items:end;height:170px}.mes div{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;font-size:12px;color:var(--muted)}.mes i{display:block;width:100%;border-radius:6px 6px 0 0;background:linear-gradient(180deg,var(--acc),#7fd8f0);min-height:2px;print-color-adjust:exact;-webkit-print-color-adjust:exact}.mes b{font-size:12px;color:var(--ink)}
 .meta{display:grid;grid-template-columns:minmax(0,230px) minmax(0,1fr) 130px;gap:12px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line);font-size:14px}.meta .pb{height:14px;background:var(--lav);border-radius:8px;overflow:hidden}.meta .pb i{display:block;height:100%;background:var(--acc);print-color-adjust:exact;-webkit-print-color-adjust:exact}.meta .pb i.ok{background:#2e9e5b}.meta em{font-style:normal;text-align:right;font-weight:700}
 .bar i{print-color-adjust:exact;-webkit-print-color-adjust:exact}
@@ -152,16 +158,26 @@ td select{min-height:36px;padding:4px 8px;font-size:14px;width:auto}
         </div>
         <div class="card">
           <h2>Quiero tener un rol en mi sede</h2>
-          <p class="note">Las líderes y embajadoras organizan actividades y las registran aquí. Coordinación revisa cada solicitud.</p>
+          <p class="note">Para ser líder o embajadora necesitas la insignia Voluntari@ MMT y organizar 3 o más iniciativas de inclusión y equidad en tu sede. Coordinación revisa cada solicitud.</p>
           <div id="rolBox"></div>
         </div>
       </div>
       <div class="sec">
-        <h2>Cursos para voluntarias</h2>
-        <div class="grid3">
-          <div class="course"><h3>Cómo ejecutar una actividad con un colegio o liceo</h3><p>Planificación, roles en el taller y cuidado de escolares.</p><p><span class="chip">Contenido en preparación</span></p></div>
-          <div class="course"><h3>Habilidades blandas para facilitar</h3><p>Comunicación, trabajo en equipo y manejo de grupos.</p><p><span class="chip">Contenido en preparación</span></p></div>
-          <div class="course"><h3>Insignia voluntaria MMT</h3><p>Recorrido para obtener la insignia oficial del voluntariado.</p><p><span class="chip">Contenido en preparación</span></p></div>
+        <h2>Tu ruta de insignias MMT</h2>
+        <p class="note" style="font-size:15px;max-width:75ch">Las insignias digitales certifican tus habilidades y se suman a tu perfil profesional. Elige una ruta, marca lo que ya cumples y avanza al siguiente nivel. <span id="rutaProg"></span></p>
+        <div class="grid3" id="rutas"></div>
+        <p class="note">Validación: al cierre de cada semestre el equipo MMT revisa tu participación. Si cumples el 100 %, recibes la insignia en tu correo institucional; si no, tienes hasta 2 intentos más en los semestres siguientes. Las convocatorias y formularios se publican en la Comunidad Collaborate del Campus Virtual. Tus marcas se guardan solo en este navegador.</p>
+      </div>
+      <div class="sec grid2">
+        <div class="card">
+          <h2>Formación para voluntarias</h2>
+          <ul class="forma" id="formacion"></ul>
+          <p class="note">Las fechas de cada ciclo se publican en la Comunidad Collaborate y en el grupo de WhatsApp.</p>
+        </div>
+        <div class="card">
+          <h2>Conéctate con la comunidad</h2>
+          <p class="note">Unirte al WhatsApp y seguir una red social son requisitos de las insignias Voluntari@ e Instructor@.</p>
+          <div id="redesVol" style="display:grid;gap:8px"></div>
         </div>
       </div>
       <div class="sec grid2">
@@ -321,6 +337,15 @@ const TIPOS_ACT=["Talleres o actividades a colegios","Taller interno","Reunión/
 const TIPO_COLEGIO="Talleres o actividades a colegios";
 const INDICADORES=[["actividades","Actividades realizadas"],["actividades_colegios","Actividades con colegios"],["colegios","Colegios visitados"],["ninas","Niñas de colegio impactadas"],["mujeres","Mujeres participantes"],["participaciones","Participaciones totales"],["mentorias","Mentorías realizadas"],["coaching","Coaching realizados"],["voluntarias","Voluntarias registradas"]];
 const MESES=["Ene","Feb","Mar","Abr","May","Jun","Jul","Ago","Sep","Oct","Nov","Dic"];
+const RUTAS=[
+  {id:"liderazgo",ruta:"Ruta de Liderazgo",insignia:"Voluntari@ MMT",eje:"Eje 1 · Comunidad Mujeres TIC",hab:"Liderazgo y trabajo en equipo",req:["Unirme al grupo de WhatsApp de MMT","Seguir a MMT en Instagram o LinkedIn","Asistir al menos a 3 actividades MMT (presenciales u online)"],sig:"Organiza 3 o más iniciativas de inclusión y equidad en tu sede y recibe la insignia de Líder o Embajadora MMT.",premio:"Líder Destacada"},
+  {id:"vocacion",ruta:"Ruta Vocación de Niñas en TIC",insignia:"Instructor@ MMT",eje:"Eje 2 · Vocación de Niñas en TIC",hab:"Comunicación y mentoría",req:["Unirme al grupo de WhatsApp de MMT","Seguir a MMT en Instagram o LinkedIn","Asistir al taller de entrenamiento para actividades con colegios","Prepararme en una tecnología emergente (robótica, ciberseguridad u otra)"],sig:"Ejecuta 3 o más talleres o actividades con colegios y recibe la insignia de Mentora MMT.",premio:"Mentora Destacada"},
+  {id:"proyectos",ruta:"Ruta Proyectos de Impacto",insignia:"Project Leader MMT",eje:"Eje 3 · Transferencia del programa",hab:"Dirección y ejecución de proyectos",req:["Tener una insignia MMT emitida","Proponer un proyecto con foco social que use las TIC","Asistir al ciclo «De la idea a la acción» (4 talleres)","Entregar el dossier del proyecto para validación técnica"],sig:"Con el proyecto validado se busca financiamiento; la insignia se entrega al recibir los resultados de su ejecución.",premio:null,url:"https://badges.parchment.com/public/badges/bAsnOiXwQiWN9Mv5uDdfng"}];
+const FORMACION=[
+  ["Taller de entrenamiento para actividades con colegios","Diseño y ejecución de talleres con escolares. Online, 2 horas. Requisito de la insignia Instructor@."],
+  ["Ciclo «De la idea a la acción»","Cuatro talleres online: diagnóstico de impacto, arquitectura del proyecto con objetivos SMART, viabilidad económica y planificación para postular a fondos. Requisito de Project Leader."],
+  ["Taller «Potencia tu marca personal»","Herramientas para mostrar tus habilidades y fortalecer tu perfil profesional."],
+  ["Asesoría para Fondos Estudiantiles Duoc UC","Orientación para formular y postular proyectos estudiantiles."]];
 const ROLES={voluntaria:"Voluntaria",embajadora:"Embajadora",lider:"Líder",docente_lider:"Docente líder",coordinacion:"Coordinación"};
 const TIPOS={estudiante:"Estudiante Duoc UC",docente:"Docente Duoc UC",externa:"Titulada o correo externo"};
 
@@ -425,7 +450,7 @@ $("dtabs").addEventListener("click",e=>{const b=e.target.closest("button");if(b)
 function pintaMio(){
   const f=$("fPerfil");f.nombre.value=perfil.nombre||"";f.carrera.value=perfil.carrera||"";
   $("selSede2").innerHTML=`<option value="">Sin sede</option>`+opts(SEDES,perfil.sede);
-  pintaRol();cargarPedidos()}
+  pintaRol();cargarPedidos();pintaRutas();cargarRedesVol()}
 function pintaRol(){
   const b=$("rolBox");
   if(perfil.rol!=="voluntaria"){b.innerHTML=`<p>Tu rol actual es <span class="chip">${esc(ROLES[perfil.rol])}</span>.</p>`;return}
@@ -444,6 +469,20 @@ $("fClave").addEventListener("submit",async e=>{e.preventDefault();const f=e.tar
   if(c.length<8){msg("mClave","La contraseña debe tener al menos 8 caracteres.");return}
   const {error}=await sb.auth.updateUser({password:c});
   if(error){msg("mClave",traduce(error));return}f.reset();msg("mClave","Contraseña actualizada.",true)});
+function marcas(){try{return JSON.parse(localStorage.getItem("mmt_ruta_"+yo.id)||"{}")}catch(e){return{}}}
+function pintaRutas(){const mk=marcas();let tot=0,ok=0;
+  $("rutas").innerHTML=RUTAS.map(r=>{const hechos=r.req.filter((_,i)=>mk[r.id+i]).length;tot+=r.req.length;ok+=hechos;const p=Math.round(hechos/r.req.length*100);
+    return`<article class="ruta"><span class="chip" style="align-self:flex-start">${esc(r.eje)}</span><h3>${esc(r.insignia)}</h3><p class="lvl">${esc(r.ruta)} · ${esc(r.hab)}</p>
+    <div class="pb" aria-hidden="true"><i style="width:${p}%"></i></div><p class="lvl">${hechos} de ${r.req.length} requisitos${p===100?" · ¡lista para solicitarla!":""}</p>
+    <ul>${r.req.map((q,i)=>`<li><label><input type="checkbox" data-mk="${r.id+i}"${mk[r.id+i]?" checked":""}>${esc(q)}</label></li>`).join("")}</ul>
+    <p class="next"><strong>Siguiente nivel:</strong> ${esc(r.sig)}${r.premio?` Si tu trabajo tiene un impacto destacado, puedes ser nominada al premio «${esc(r.premio)}» en el Encuentro de Líderes.`:""}</p>
+    ${r.url?`<a class="note" href="${r.url}" target="_blank" rel="noopener">Ver la insignia ↗</a>`:""}</article>`}).join("");
+  $("rutaProg").textContent=ok?`Llevas ${ok} de ${tot} requisitos marcados.`:"";
+  $("formacion").innerHTML=FORMACION.map(([t,d])=>`<li><strong>${esc(t)}</strong><span>${esc(d)}</span></li>`).join("")}
+$("rutas").addEventListener("change",e=>{const c=e.target.closest("[data-mk]");if(!c)return;const mk=marcas();mk[c.dataset.mk]=c.checked;try{localStorage.setItem("mmt_ruta_"+yo.id,JSON.stringify(mk))}catch(err){}pintaRutas()});
+async function cargarRedesVol(){const {data}=await sb.from("redes").select("nombre,url").order("seguidores",{ascending:false});
+  const l=(data||[]).filter(r=>r.url&&/^https?:\/\//.test(r.url));
+  $("redesVol").innerHTML=l.length?l.map(r=>`<a class="redbtn" href="${esc(r.url)}" target="_blank" rel="noopener"><span>${esc(r.nombre)}</span><span aria-hidden="true">↗</span></a>`).join(""):`<p class="note">Pronto verás aquí los enlaces de la comunidad.</p>`}
 async function cargarPedidos(){const {data}=await sb.from("pedidos").select("*").eq("perfil",yo.id).order("creado_en",{ascending:false});
   $("misPedidos").innerHTML=data&&data.length?`<ul style="padding-left:18px;margin:0">${data.map(p=>`<li><strong>${p.tipo==="mentoria"?"Mentoría":"Consulta"}</strong> · ${fecha(p.creado_en)} · <span class="chip">${esc(p.estado)}</span><br><span class="note">${esc(p.mensaje)}</span></li>`).join("")}</ul>`:`<p class="note">Aún no tienes pedidos.</p>`}
 $("fPedido").addEventListener("submit",async e=>{e.preventDefault();const f=e.target,m=f.mensaje.value.trim();
