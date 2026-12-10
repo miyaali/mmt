@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Comunidad MMT · Acceso</title>
+<meta name="claude:search" content="Espacio privado de la comunidad Más Mujeres en las TICs con inicio de sesión. Las voluntarias ven su perfil, cursos y pedidos de mentoría; líderes y embajadoras registran actividades y ven un tablero por sede y eje; coordinación gestiona solicitudes de talleres, roles y pedidos. Estilo pastel lavanda y celeste, como un panel de administración amable.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Manrope:wght@600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: cercana y ordenada; un espacio de trabajo para la comunidad.
+   IDEA: el mismo escritorio retro del sitio, ahora con ventanas de trabajo por rol.
+   PICTURE: la tarjeta de acceso y luego los tableros son el centro.
+   COLOUR y TYPE: lavanda, celeste y morado del sitio; Manrope + DM Sans.
+   LAYOUT: barra superior, pestañas por rol, tarjetas y tablas. */
+:root{color-scheme:light dark;--bg:light-dark(#fdfbff,#170a26);--ink:light-dark(#2b1145,#f3ecfb);--muted:light-dark(#62507a,#c7b8da);--lav:light-dark(#e9defa,#2e1a47);--sky:light-dark(#cdeefa,#123548);--pink:light-dark(#fbe1ee,#3f1934);--card:light-dark(#ffffff,#22123a);--line:light-dark(#e4d8f2,#3d2a57);--acc:light-dark(#7a3fd0,#c9a4ff);--bad:light-dark(#b3261e,#ffb4ab);--ok:light-dark(#1e6b3a,#9be3b0);--grad:linear-gradient(120deg,var(--lav),var(--sky));--r:18px}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "DM Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Manrope,system-ui,sans-serif;line-height:1.1;margin:0 0 .5em;text-wrap:balance}h1{font-size:clamp(28px,4vw,40px)}h2{font-size:24px}h3{font-size:18px}
+a{color:inherit}.wrap{width:min(1180px,100% - 2*max(4vw,16px));margin-inline:auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;border:2px solid var(--ink);background:var(--ink);color:var(--bg);font:700 15px "DM Sans",sans-serif;cursor:pointer;text-decoration:none}.btn.alt{background:transparent;color:var(--ink)}.btn.sm{min-height:36px;padding:0 12px;font-size:14px}.btn:disabled{opacity:.5;cursor:default}
+.btn:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+label{display:grid;gap:5px;font-weight:600;font-size:14px}
+input,select,textarea{font:inherit;font-size:16px;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);min-height:44px;width:100%}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px}
+.note{font-size:13px;color:var(--muted)}.msg{padding:10px 14px;border-radius:12px;font-weight:600;margin:10px 0}.msg.err{background:color-mix(in srgb,var(--bad) 14%,transparent);color:var(--bad)}.msg.ok{background:color-mix(in srgb,var(--ok) 14%,transparent);color:var(--ok)}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+@media(max-width:760px){.grid2,.grid3{grid-template-columns:1fr}}
+.hide{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:14px;min-height:64px;flex-wrap:wrap}
+.logo{display:flex;gap:10px;align-items:center;text-decoration:none;margin-right:auto}.logo b{font:800 24px Manrope,sans-serif;letter-spacing:-1px}.logo small{font-size:11px;line-height:1.2;font-weight:700;color:var(--muted)}
+.who{font-size:14px;color:var(--muted)}
+</style>
+<header class="top"><div class="wrap">
+  <a class="logo" href="./"><b>MMT</b><small>Comunidad<br>Más Mujeres en las TICs</small></a>
+  <span class="who" id="who"></span>
+  <button class="btn alt sm hide" id="salir" type="button">Cerrar sesión</button>
+</div></header>
+
+<style>
+.access{background:var(--grad);min-height:calc(100vh - 65px);padding:clamp(28px,6vw,72px) 0}
+.access .wrap{display:grid;grid-template-columns:1fr minmax(0,440px);gap:clamp(24px,5vw,64px);align-items:center}
+.tabs{display:flex;gap:6px;margin-bottom:16px;background:var(--lav);padding:4px;border-radius:999px}
+.tabs button{flex:1;min-height:40px;border:0;border-radius:999px;background:transparent;color:var(--ink);font:700 15px "DM Sans",sans-serif;cursor:pointer}.tabs button[aria-selected=true]{background:var(--card);box-shadow:0 1px 4px rgba(0,0,0,.08)}
+.form{display:grid;gap:12px}
+.box{background:var(--card);border:2px solid var(--ink);border-radius:22px;padding:24px;box-shadow:6px 6px 0 var(--ink)}
+.linkbtn{background:none;border:0;padding:0;color:var(--acc);font:600 14px "DM Sans",sans-serif;cursor:pointer;text-decoration:underline;justify-self:start}
+@media(max-width:820px){.access .wrap{grid-template-columns:1fr}}
+</style>
+<main id="vAcceso" class="access hide">
+  <div class="wrap">
+    <div>
+      <h1>Bienvenida a la comunidad MMT</h1>
+      <p style="font-size:18px;color:var(--muted);max-width:52ch">Crea tu cuenta como voluntaria con tu correo Duoc UC. Si ya te titulaste, puedes usar otro correo. Desde aquí accedes a cursos, mentorías y, si eres líder o embajadora, al registro de actividades de tu sede.</p>
+      <ul style="color:var(--muted);padding-left:20px">
+        <li>Estudiantes: correo @duocuc.cl</li>
+        <li>Docentes: correo @duoc.cl o @profesor.duoc.cl</li>
+        <li>Tituladas: cualquier correo personal</li>
+      </ul>
+    </div>
+    <div class="box">
+      <div class="tabs" role="tablist"><button type="button" role="tab" id="tEntrar" aria-selected="true">Entrar</button><button type="button" role="tab" id="tCrear" aria-selected="false">Crear cuenta</button></div>
+      <form class="form" id="fEntrar" novalidate>
+        <label>Correo<input name="correo" type="email" autocomplete="email" required></label>
+        <label>Contraseña<input name="clave" type="password" autocomplete="current-password" required></label>
+        <button class="btn" type="submit">Entrar</button>
+        <button class="linkbtn" type="button" id="olvide">¿Olvidaste tu contraseña?</button>
+        <div id="mEntrar"></div>
+      </form>
+      <form class="form hide" id="fCrear" novalidate>
+        <label>Nombre y apellido<input name="nombre" autocomplete="name" required maxlength="120"></label>
+        <label>Correo<input name="correo" type="email" autocomplete="email" required></label>
+        <label>Contraseña (mínimo 8 caracteres)<input name="clave" type="password" autocomplete="new-password" minlength="8" required></label>
+        <label>Sede<select name="sede" id="selSede" required></select></label>
+        <label>Carrera<input name="carrera" maxlength="120"></label>
+        <p class="note" id="tipoNota"></p>
+        <button class="btn" type="submit">Crear mi cuenta</button>
+        <div id="mCrear"></div>
+      </form>
+    </div>
+  </div>
+</main>
+
+<style>
+.dash{padding:28px 0 64px}
+.dtabs{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 22px;border-bottom:1px solid var(--line)}
+.dtabs button{border:0;background:none;color:var(--muted);font:700 15px "DM Sans",sans-serif;padding:12px 14px;min-height:44px;cursor:pointer;border-bottom:3px solid transparent}.dtabs button[aria-selected=true]{color:var(--ink);border-color:var(--acc)}
+.badge{display:inline-block;min-width:22px;padding:1px 7px;border-radius:999px;background:var(--acc);color:var(--bg);font-size:12px;text-align:center;margin-left:4px}
+.chip{display:inline-block;padding:3px 10px;border-radius:999px;background:var(--lav);font-size:13px;font-weight:700}
+.course{border:2px solid var(--ink);border-radius:16px;padding:16px;background:var(--card)}.course p{margin:6px 0 0;color:var(--muted);font-size:14px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.stat b{display:block;font:800 34px/1 Manrope,sans-serif;color:var(--acc)}.stat span{font-size:14px;font-weight:600}
+@media(max-width:760px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.bars{display:grid;gap:8px}.bar{display:grid;grid-template-columns:minmax(0,180px) minmax(0,1fr) 36px;gap:10px;align-items:center;font-size:14px;font-weight:600}.bar i{display:block;height:12px;border-radius:8px;background:linear-gradient(90deg,var(--acc),#7fd8f0)}.bar div{background:var(--lav);border-radius:8px}.bar em{font-style:normal;text-align:right}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}th{font-size:13px;color:var(--muted)}td.n{text-align:right;white-space:nowrap}
+td select{min-height:36px;padding:4px 8px;font-size:14px;width:auto}
+@media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{border:0;padding:3px 0;display:flow-root}.stack td::before{content:attr(data-l);float:left;width:7.5em;color:var(--muted);font-size:12px}}
+.sec{margin-top:26px}
+</style>
+<main id="vPanel" class="dash hide">
+  <div class="wrap">
+    <h1 id="hola"></h1>
+    <p id="rolTxt" class="note" style="font-size:15px"></p>
+    <nav class="dtabs" role="tablist" id="dtabs"></nav>
+
+    <!-- MI ESPACIO: todas -->
+    <section id="pMio" class="hide">
+      <div class="grid2">
+        <div class="card">
+          <h2>Mi perfil</h2>
+          <form class="form" id="fPerfil" novalidate>
+            <label>Nombre<input name="nombre" maxlength="120"></label>
+            <label>Sede<select name="sede" id="selSede2"></select></label>
+            <label>Carrera<input name="carrera" maxlength="120"></label>
+            <button class="btn sm" type="submit" style="justify-self:start">Guardar cambios</button>
+            <div id="mPerfil"></div>
+          </form>
+        </div>
+        <div class="card">
+          <h2>Quiero tener un rol en mi sede</h2>
+          <p class="note">Las líderes y embajadoras organizan actividades y las registran aquí. Coordinación revisa cada solicitud.</p>
+          <div id="rolBox"></div>
+        </div>
+      </div>
+      <div class="sec">
+        <h2>Cursos para voluntarias</h2>
+        <div class="grid3">
+          <div class="course"><h3>Cómo ejecutar una actividad con un colegio o liceo</h3><p>Planificación, roles en el taller y cuidado de escolares.</p><p><span class="chip">Contenido en preparación</span></p></div>
+          <div class="course"><h3>Habilidades blandas para facilitar</h3><p>Comunicación, trabajo en equipo y manejo de grupos.</p><p><span class="chip">Contenido en preparación</span></p></div>
+          <div class="course"><h3>Insignia voluntaria MMT</h3><p>Recorrido para obtener la insignia oficial del voluntariado.</p><p><span class="chip">Contenido en preparación</span></p></div>
+        </div>
+      </div>
+      <div class="sec grid2">
+        <div class="card">
+          <h2>Pedir una mentoría o hacer una consulta</h2>
+          <form class="form" id="fPedido" novalidate>
+            <label>Tipo<select name="tipo"><option value="mentoria">Mentoría</option><option value="consulta">Consulta</option></select></label>
+            <label>Cuéntanos qué necesitas<textarea name="mensaje" rows="4" maxlength="2000"></textarea></label>
+            <button class="btn sm" type="submit" style="justify-self:start">Enviar</button>
+            <div id="mPedido"></div>
+          </form>
+        </div>
+        <div class="card"><h2>Mis pedidos</h2><div id="misPedidos"></div></div>
+      </div>
+    </section>
+
+    <!-- ACTIVIDADES: equipo -->
+    <section id="pAct" class="hide">
+      <div class="stats" id="actStats"></div>
+      <div class="grid2 sec">
+        <div class="card"><h3>Por eje</h3><div class="bars" id="porEje"></div></div>
+        <div class="card"><h3>Por sede</h3><div class="bars" id="porSede"></div></div>
+      </div>
+      <div class="card sec">
+        <h2>Registrar una actividad</h2>
+        <form class="form" id="fAct" novalidate>
+          <div class="grid3">
+            <label>Fecha<input name="fecha" type="date" required></label>
+            <label>Sede<select name="sede" id="selSede3" required></select></label>
+            <label>Eje<select name="eje"><option>Comunidad Mujeres TIC</option><option>Vocación de Niñas en TIC</option><option>Transferencia del programa</option></select></label>
+          </div>
+          <div class="grid2">
+            <label>Nombre de la actividad<input name="titulo" maxlength="200" required></label>
+            <label>Participantes (aprox.)<input name="participantes" type="number" min="0" inputmode="numeric"></label>
+          </div>
+          <label>Descripción breve<textarea name="descripcion" rows="2" maxlength="2000"></textarea></label>
+          <button class="btn sm" type="submit" style="justify-self:start">Registrar actividad</button>
+          <div id="mAct"></div>
+        </form>
+      </div>
+      <div class="card sec">
+        <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:end"><h2 style="margin:0">Actividades registradas</h2><label style="min-width:220px">Filtrar por sede<select id="filtroSede"><option value="">Todas las sedes</option></select></label></div>
+        <div class="scroll" style="margin-top:12px"><table class="stack"><thead><tr><th>Fecha</th><th>Sede</th><th>Actividad</th><th>Eje</th><th class="n">Part.</th><th></th></tr></thead><tbody id="tAct"></tbody></table></div>
+      </div>
+    </section>
+
+    <!-- COORDINACIÓN -->
+    <section id="pCoord" class="hide">
+      <div class="card">
+        <h2>Solicitudes de talleres <span class="badge" id="bSol">0</span></h2>
+        <div class="scroll"><table class="stack"><thead><tr><th>Fecha</th><th>Institución</th><th>Contacto</th><th>Público</th><th>Tema</th><th>Estado</th></tr></thead><tbody id="tSol"></tbody></table></div>
+      </div>
+      <div class="card sec">
+        <h2>Solicitudes de rol <span class="badge" id="bRol">0</span></h2>
+        <div id="solRoles"></div>
+      </div>
+      <div class="card sec">
+        <h2>Pedidos de voluntarias <span class="badge" id="bPed">0</span></h2>
+        <div class="scroll"><table class="stack"><thead><tr><th>Fecha</th><th>Persona</th><th>Tipo</th><th>Mensaje</th><th>Estado</th></tr></thead><tbody id="tPed"></tbody></table></div>
+      </div>
+      <div class="card sec">
+        <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:end"><h2 style="margin:0">Personas de la comunidad</h2><button class="btn alt sm" type="button" id="copiarCsv">Copiar actividades como CSV</button></div>
+        <p class="note" id="mCsv"></p>
+        <div class="scroll"><table class="stack"><thead><tr><th>Nombre</th><th>Correo</th><th>Tipo</th><th>Sede</th><th>Rol</th></tr></thead><tbody id="tPer"></tbody></table></div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<main id="vCarga" class="wrap" style="padding:60px 0"><p>Cargando…</p></main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script>
+{
+/* ===== CONFIGURACIÓN ===== */
+const SUPABASE_URL="https://ddfeunxpdcedkowkqjba.supabase.co";
+/* La clave pública se lee desde index.html, para tenerla en un solo lugar. */
+const ENLACE_MAGICO=false; /* Cambiar a true cuando el envío de correos (Brevo) esté configurado. */
+const SEDES=["Alameda","Antonio Varas","Campus Online","Concepción","Liceo Politécnico Andes","Maipú","Melipilla","Nacimiento","Padre Alonso de Ovalle","Plaza Norte","Plaza Oeste","Plaza Vespucio","Puente Alto","Puerto Montt","San Bernardo","San Carlos de Apoquindo","San Joaquín","Valparaíso","Viña del Mar"];
+const EJES=["Comunidad Mujeres TIC","Vocación de Niñas en TIC","Transferencia del programa"];
+const ROLES={voluntaria:"Voluntaria",embajadora:"Embajadora",lider:"Líder",docente_lider:"Docente líder",coordinacion:"Coordinación"};
+const TIPOS={estudiante:"Estudiante Duoc UC",docente:"Docente Duoc UC",externa:"Titulada o correo externo"};
+
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const msg=(el,t,ok)=>{$(el).innerHTML=t?`<div class="msg ${ok?"ok":"err"}" role="status">${esc(t)}</div>`:""};
+const fecha=d=>{if(!d)return"";const x=new Date(d);return x.toLocaleDateString("es-CL",{day:"2-digit",month:"short",year:"numeric"})};
+const hoy=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
+const dominio=c=>String(c).toLowerCase().split("@")[1]||"";
+const tipoDe=c=>{const d=dominio(c);return d==="duocuc.cl"?"estudiante":(d==="duoc.cl"||d==="profesor.duoc.cl")?"docente":"externa"};
+const opts=(arr,sel)=>arr.map(s=>`<option${s===sel?" selected":""}>${esc(s)}</option>`).join("");
+const traduce=e=>{const m=String(e&&e.message||e);
+  if(/Invalid login/i.test(m))return"Correo o contraseña incorrectos.";
+  if(/already registered/i.test(m))return"Ya existe una cuenta con ese correo. Usa «Entrar».";
+  if(/at least|Password should/i.test(m))return"La contraseña debe tener al menos 8 caracteres.";
+  if(/rate limit/i.test(m))return"Demasiados intentos. Espera unos minutos.";
+  if(/Email not confirmed/i.test(m))return"Tu correo aún no está confirmado.";
+  return"No se pudo completar: "+m};
+
+$("selSede").innerHTML=`<option value="">Elige tu sede</option>`+opts(SEDES);
+$("selSede3").innerHTML=opts(SEDES);
+$("filtroSede").innerHTML+=opts(SEDES);
+
+let sb,yo=null,perfil=null,acts=[];
+
+async function iniciar(){
+  try{
+    const html=await (await fetch("./index.html",{cache:"no-store"})).text();
+    const k=(html.match(/const SUPABASE_KEY="([^"]+)"/)||[])[1];
+    if(!k||k.startsWith("PEGA_"))throw new Error("sin clave");
+    sb=supabase.createClient(SUPABASE_URL,k);
+  }catch(e){$("vCarga").innerHTML="<p>No se pudo conectar con la base de datos. Intenta más tarde.</p>";return}
+  sb.auth.onAuthStateChange((ev,s)=>{if(ev==="SIGNED_OUT")mostrarAcceso()});
+  const {data}=await sb.auth.getSession();
+  if(data.session){yo=data.session.user;await cargarPanel()}else mostrarAcceso();
+}
+
+/* ===== Acceso ===== */
+function mostrarAcceso(){yo=null;perfil=null;$("vCarga").classList.add("hide");$("vPanel").classList.add("hide");$("vAcceso").classList.remove("hide");$("salir").classList.add("hide");$("who").textContent=""}
+function tab(cual){const e=cual==="entrar";$("tEntrar").setAttribute("aria-selected",e);$("tCrear").setAttribute("aria-selected",!e);$("fEntrar").classList.toggle("hide",!e);$("fCrear").classList.toggle("hide",e)}
+$("tEntrar").addEventListener("click",()=>tab("entrar"));$("tCrear").addEventListener("click",()=>tab("crear"));
+$("fCrear").correo.addEventListener("input",e=>{const v=e.target.value;if(!v.includes("@")){$("tipoNota").textContent="";return}
+  const t=tipoDe(v);$("tipoNota").textContent=t==="externa"?"Con un correo que no es de Duoc UC entrarás al espacio de voluntariado. Coordinación validará si eres titulada para darte más accesos.":"Tu cuenta se registrará como "+TIPOS[t].toLowerCase()+"."});
+
+$("fEntrar").addEventListener("submit",async e=>{e.preventDefault();const f=e.target,b=f.querySelector("[type=submit]");msg("mEntrar","");
+  if(!f.correo.value.trim()||!f.clave.value){msg("mEntrar","Escribe tu correo y contraseña.");return}
+  b.disabled=true;const {data,error}=await sb.auth.signInWithPassword({email:f.correo.value.trim(),password:f.clave.value});b.disabled=false;
+  if(error){msg("mEntrar",traduce(error));return}
+  f.reset();yo=data.user;await cargarPanel()});
+
+$("olvide").addEventListener("click",async()=>{const c=$("fEntrar").correo.value.trim();
+  if(!ENLACE_MAGICO){msg("mEntrar","Por ahora escribe a mujerestic@duoc.cl para recuperar tu acceso. Pronto podrás recibir un enlace a tu correo.");return}
+  if(!c){msg("mEntrar","Escribe tu correo arriba y vuelve a pulsar «¿Olvidaste tu contraseña?».");return}
+  const {error}=await sb.auth.signInWithOtp({email:c,options:{shouldCreateUser:false,emailRedirectTo:location.origin+location.pathname}});
+  msg("mEntrar",error?traduce(error):"Te enviamos un enlace para entrar. Revisa tu correo (y la carpeta de spam).",!error)});
+
+$("fCrear").addEventListener("submit",async e=>{e.preventDefault();const f=e.target,b=f.querySelector("[type=submit]");msg("mCrear","");
+  const nombre=f.nombre.value.trim(),correo=f.correo.value.trim(),clave=f.clave.value,sede=f.sede.value;
+  if(nombre.length<3){msg("mCrear","Escribe tu nombre y apellido.");return}
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(correo)){msg("mCrear","Revisa tu correo.");return}
+  if(clave.length<8){msg("mCrear","La contraseña debe tener al menos 8 caracteres.");return}
+  if(!sede){msg("mCrear","Elige tu sede.");return}
+  b.disabled=true;
+  const {data,error}=await sb.auth.signUp({email:correo,password:clave,options:{data:{nombre,sede,carrera:f.carrera.value.trim()},emailRedirectTo:location.origin+location.pathname}});
+  b.disabled=false;
+  if(error){msg("mCrear",traduce(error));return}
+  if(!data.session){msg("mCrear","Cuenta creada. Revisa tu correo para confirmarla y luego entra.",true);return}
+  f.reset();yo=data.user;await cargarPanel()});
+
+$("salir").addEventListener("click",async()=>{await sb.auth.signOut();mostrarAcceso()});
+
+/* ===== Panel ===== */
+const esEquipo=()=>perfil&&["embajadora","lider","docente_lider","coordinacion"].includes(perfil.rol);
+const esCoord=()=>perfil&&perfil.rol==="coordinacion";
+
+async function cargarPerfil(){
+  for(let i=0;i<4;i++){const {data}=await sb.from("perfiles").select("*").eq("id",yo.id).maybeSingle();if(data){perfil=data;return true}await new Promise(r=>setTimeout(r,600))}
+  return false}
+
+async function cargarPanel(){
+  if(!await cargarPerfil()){$("vCarga").classList.remove("hide");$("vCarga").innerHTML="<p>No encontramos tu perfil. Escribe a mujerestic@duoc.cl.</p>";return}
+  $("vCarga").classList.add("hide");$("vAcceso").classList.add("hide");$("vPanel").classList.remove("hide");$("salir").classList.remove("hide");
+  $("who").textContent=perfil.correo;
+  $("hola").textContent="Hola, "+(perfil.nombre||"voluntaria").split(" ")[0];
+  $("rolTxt").textContent=ROLES[perfil.rol]+" · "+TIPOS[perfil.tipo]+(perfil.sede?" · Sede "+perfil.sede:"");
+  const tabs=[["pMio","Mi espacio"]];
+  if(esEquipo())tabs.push(["pAct","Actividades"]);
+  if(esCoord())tabs.push(["pCoord","Coordinación"]);
+  $("dtabs").innerHTML=tabs.map(([id,t])=>`<button type="button" role="tab" data-p="${id}">${t}${id==="pCoord"?' <span class="badge" id="bTab">0</span>':""}</button>`).join("");
+  pintaMio();
+  if(esEquipo())await cargarActs();
+  if(esCoord())await cargarCoord();
+  let ini="pMio";try{const g=localStorage.getItem("mmt_tab");if(tabs.some(t=>t[0]===g))ini=g}catch(e){}
+  verTab(ini)}
+
+function verTab(id){for(const b of $("dtabs").children)b.setAttribute("aria-selected",b.dataset.p===id);["pMio","pAct","pCoord"].forEach(p=>$(p).classList.toggle("hide",p!==id));try{localStorage.setItem("mmt_tab",id)}catch(e){}}
+$("dtabs").addEventListener("click",e=>{const b=e.target.closest("button");if(b)verTab(b.dataset.p)});
+
+/* Mi espacio */
+function pintaMio(){
+  const f=$("fPerfil");f.nombre.value=perfil.nombre||"";f.carrera.value=perfil.carrera||"";
+  $("selSede2").innerHTML=`<option value="">Sin sede</option>`+opts(SEDES,perfil.sede);
+  pintaRol();cargarPedidos()}
+function pintaRol(){
+  const b=$("rolBox");
+  if(perfil.rol!=="voluntaria"){b.innerHTML=`<p>Tu rol actual es <span class="chip">${esc(ROLES[perfil.rol])}</span>.</p>`;return}
+  if(perfil.solicita_rol){b.innerHTML=`<p>Solicitaste ser <span class="chip">${esc(ROLES[perfil.solicita_rol])}</span>. Coordinación la está revisando.</p><button class="btn alt sm" type="button" id="cancelRol">Retirar solicitud</button>`;
+    $("cancelRol").addEventListener("click",()=>pedirRol(null));return}
+  const op=[["embajadora","Embajadora"],["lider","Líder"]];if(perfil.tipo==="docente")op.push(["docente_lider","Docente líder"]);
+  b.innerHTML=`<div class="form"><label>Rol que quiero asumir<select id="rolQuiero">${op.map(([v,t])=>`<option value="${v}">${t}</option>`).join("")}</select></label><button class="btn sm" type="button" id="pedirRol" style="justify-self:start">Enviar solicitud</button><div id="mRol"></div></div>`;
+  $("pedirRol").addEventListener("click",()=>pedirRol($("rolQuiero").value))}
+async function pedirRol(v){const {error}=await sb.from("perfiles").update({solicita_rol:v}).eq("id",yo.id);if(error){$("rolBox").insertAdjacentHTML("beforeend",`<div class="msg err">${esc(traduce(error))}</div>`);return}perfil.solicita_rol=v;pintaRol()}
+$("fPerfil").addEventListener("submit",async e=>{e.preventDefault();const f=e.target;
+  const cambios={nombre:f.nombre.value.trim(),sede:f.sede.value||null,carrera:f.carrera.value.trim()};
+  const {error}=await sb.from("perfiles").update(cambios).eq("id",yo.id);
+  if(error){msg("mPerfil",traduce(error));return}Object.assign(perfil,cambios);msg("mPerfil","Perfil actualizado.",true);
+  $("hola").textContent="Hola, "+(perfil.nombre||"voluntaria").split(" ")[0]});
+async function cargarPedidos(){const {data}=await sb.from("pedidos").select("*").eq("perfil",yo.id).order("creado_en",{ascending:false});
+  $("misPedidos").innerHTML=data&&data.length?`<ul style="padding-left:18px;margin:0">${data.map(p=>`<li><strong>${p.tipo==="mentoria"?"Mentoría":"Consulta"}</strong> · ${fecha(p.creado_en)} · <span class="chip">${esc(p.estado)}</span><br><span class="note">${esc(p.mensaje)}</span></li>`).join("")}</ul>`:`<p class="note">Aún no tienes pedidos.</p>`}
+$("fPedido").addEventListener("submit",async e=>{e.preventDefault();const f=e.target,m=f.mensaje.value.trim();
+  if(m.length<3){msg("mPedido","Escribe tu mensaje.");return}
+  const {error}=await sb.from("pedidos").insert({tipo:f.tipo.value,mensaje:m});
+  if(error){msg("mPedido",traduce(error));return}f.reset();msg("mPedido","Pedido enviado. Coordinación te contactará.",true);cargarPedidos()});
+
+/* Actividades */
+async function cargarActs(){const {data}=await sb.from("actividades").select("*").order("fecha",{ascending:false});acts=data||[];pintaActs()}
+function barras(el,pares){const max=Math.max(1,...pares.map(p=>p[1]));$(el).innerHTML=pares.length?pares.map(([n,v])=>`<div class="bar"><span>${esc(n)}</span><div><i style="width:${v/max*100}%"></i></div><em>${v}</em></div>`).join(""):`<p class="note">Sin datos todavía.</p>`}
+function pintaActs(){
+  const fs=$("filtroSede").value,lista=fs?acts.filter(a=>a.sede===fs):acts;
+  const part=lista.reduce((s,a)=>s+(a.participantes||0),0),sedes=new Set(lista.map(a=>a.sede)).size,anio=String(new Date().getFullYear());
+  $("actStats").innerHTML=[[lista.length,"actividades registradas"],[lista.filter(a=>String(a.fecha).startsWith(anio)).length,"en "+anio],[part.toLocaleString("es-CL"),"participantes aprox."],[sedes,"sedes con registro"]].map(([n,t])=>`<div class="card stat"><b>${n}</b><span>${t}</span></div>`).join("");
+  barras("porEje",EJES.map(e=>[e,lista.filter(a=>a.eje===e).length]));
+  const ps={};lista.forEach(a=>ps[a.sede]=(ps[a.sede]||0)+1);barras("porSede",Object.entries(ps).sort((a,b)=>b[1]-a[1]));
+  $("tAct").innerHTML=lista.length?lista.map(a=>`<tr><td data-l="Fecha">${fecha(a.fecha+"T12:00")}</td><td data-l="Sede">${esc(a.sede)}</td><td data-l="Actividad"><strong>${esc(a.titulo)}</strong>${a.descripcion?`<br><span class="note">${esc(a.descripcion)}</span>`:""}</td><td data-l="Eje">${esc(a.eje)}</td><td class="n" data-l="Part.">${a.participantes??""}</td><td>${(a.creada_por===yo.id||esCoord())?`<button class="btn alt sm" type="button" data-borrar="${a.id}">Borrar</button>`:""}</td></tr>`).join(""):`<tr><td colspan="6"><p class="note">Todavía no hay actividades registradas. Registra la primera arriba.</p></td></tr>`}
+$("filtroSede").addEventListener("change",pintaActs);
+$("fAct").fecha.value=hoy();
+$("fAct").addEventListener("submit",async e=>{e.preventDefault();const f=e.target,t=f.titulo.value.trim();
+  if(!f.fecha.value){msg("mAct","Indica la fecha.");return}if(t.length<3){msg("mAct","Escribe el nombre de la actividad.");return}
+  const p=f.participantes.value===""?null:Math.max(0,parseInt(f.participantes.value,10)||0);
+  const {error}=await sb.from("actividades").insert({fecha:f.fecha.value,sede:f.sede.value,eje:f.eje.value,titulo:t,participantes:p,descripcion:f.descripcion.value.trim()||null});
+  if(error){msg("mAct",traduce(error));return}f.titulo.value="";f.participantes.value="";f.descripcion.value="";msg("mAct","Actividad registrada.",true);cargarActs()});
+$("tAct").addEventListener("click",async e=>{const b=e.target.closest("[data-borrar]");if(!b)return;
+  if(b.dataset.ok!=="1"){b.dataset.ok="1";b.textContent="¿Seguro? Borrar";return}
+  const {error}=await sb.from("actividades").delete().eq("id",b.dataset.borrar);if(!error)cargarActs()});
+
+/* Coordinación */
+let personas=[];
+async function cargarCoord(){
+  const [s,p,pe]=await Promise.all([sb.from("solicitudes").select("*").order("creada_en",{ascending:false}),sb.from("perfiles").select("*").order("creado_en",{ascending:false}),sb.from("pedidos").select("*").order("creado_en",{ascending:false})]);
+  const sol=s.data||[];personas=p.data||[];const ped=pe.data||[];
+  const nSol=sol.filter(x=>x.estado==="nueva").length,pend=personas.filter(x=>x.solicita_rol),nPed=ped.filter(x=>x.estado==="nuevo").length;
+  $("bSol").textContent=nSol;$("bRol").textContent=pend.length;$("bPed").textContent=nPed;const bt=$("bTab");if(bt)bt.textContent=nSol+pend.length+nPed;
+  const est=["nueva","en revisión","agendada","realizada","descartada"];
+  $("tSol").innerHTML=sol.length?sol.map(x=>`<tr><td data-l="Fecha">${fecha(x.creada_en)}</td><td data-l="Institución"><strong>${esc(x.institucion)}</strong><br><span class="note">${esc(x.comuna||"")}</span></td><td data-l="Contacto">${esc(x.contacto)}<br><a href="mailto:${esc(x.correo)}">${esc(x.correo)}</a></td><td data-l="Público">${esc(x.publico||"")}${x.cantidad?" · "+esc(x.cantidad):""}</td><td data-l="Tema">${esc(x.tema||"")}</td><td data-l="Estado"><select data-sol="${x.id}" aria-label="Estado">${est.map(v=>`<option${v===x.estado?" selected":""}>${v}</option>`).join("")}</select></td></tr>`).join(""):`<tr><td colspan="6"><p class="note">No hay solicitudes.</p></td></tr>`;
+  $("solRoles").innerHTML=pend.length?`<div class="scroll"><table class="stack"><thead><tr><th>Persona</th><th>Tipo</th><th>Sede</th><th>Solicita</th><th></th></tr></thead><tbody>${pend.map(x=>`<tr><td data-l="Persona"><strong>${esc(x.nombre)}</strong><br><span class="note">${esc(x.correo)}</span></td><td data-l="Tipo">${esc(TIPOS[x.tipo])}</td><td data-l="Sede">${esc(x.sede||"")}</td><td data-l="Solicita"><span class="chip">${esc(ROLES[x.solicita_rol])}</span></td><td><button class="btn sm" type="button" data-apr="${x.id}" data-rol="${x.solicita_rol}">Aprobar</button> <button class="btn alt sm" type="button" data-rech="${x.id}">Rechazar</button></td></tr>`).join("")}</tbody></table></div>`:`<p class="note">No hay solicitudes de rol pendientes.</p>`;
+  const nom=id=>{const q=personas.find(x=>x.id===id);return q?q.nombre||q.correo:"—"};
+  const ep=["nuevo","en curso","cerrado"];
+  $("tPed").innerHTML=ped.length?ped.map(x=>`<tr><td data-l="Fecha">${fecha(x.creado_en)}</td><td data-l="Persona">${esc(nom(x.perfil))}</td><td data-l="Tipo">${x.tipo==="mentoria"?"Mentoría":"Consulta"}</td><td data-l="Mensaje">${esc(x.mensaje)}</td><td data-l="Estado"><select data-ped="${x.id}" aria-label="Estado">${ep.map(v=>`<option${v===x.estado?" selected":""}>${v}</option>`).join("")}</select></td></tr>`).join(""):`<tr><td colspan="5"><p class="note">No hay pedidos.</p></td></tr>`;
+  $("tPer").innerHTML=personas.map(x=>`<tr><td data-l="Nombre">${esc(x.nombre)}</td><td data-l="Correo">${esc(x.correo)}</td><td data-l="Tipo">${esc(TIPOS[x.tipo])}</td><td data-l="Sede">${esc(x.sede||"")}</td><td data-l="Rol"><select data-per="${x.id}" aria-label="Rol"${x.id===yo.id?" disabled":""}>${Object.entries(ROLES).map(([v,t])=>`<option value="${v}"${v===x.rol?" selected":""}>${t}</option>`).join("")}</select></td></tr>`).join("")}
+$("pCoord").addEventListener("change",async e=>{const t=e.target;let r;
+  if(t.dataset.sol)r=await sb.from("solicitudes").update({estado:t.value}).eq("id",t.dataset.sol);
+  else if(t.dataset.ped)r=await sb.from("pedidos").update({estado:t.value}).eq("id",t.dataset.ped);
+  else if(t.dataset.per)r=await sb.rpc("asignar_rol",{uid:t.dataset.per,nuevo:t.value});
+  else return;
+  if(r.error){alertar(traduce(r.error))}await cargarCoord()});
+$("pCoord").addEventListener("click",async e=>{const a=e.target.closest("[data-apr]"),c=e.target.closest("[data-rech]");let r;
+  if(a)r=await sb.rpc("asignar_rol",{uid:a.dataset.apr,nuevo:a.dataset.rol});else if(c)r=await sb.rpc("rechazar_rol",{uid:c.dataset.rech});else return;
+  if(r.error)alertar(traduce(r.error));await cargarCoord()});
+function alertar(t){$("mCsv").textContent=t}
+$("copiarCsv").addEventListener("click",async()=>{const {data}=await sb.from("actividades").select("fecha,sede,eje,titulo,participantes,descripcion").order("fecha");
+  const q=v=>'"'+String(v??"").replace(/"/g,'""')+'"';const csv=["fecha,sede,eje,actividad,participantes,descripcion",...(data||[]).map(a=>[a.fecha,a.sede,a.eje,a.titulo,a.participantes,a.descripcion].map(q).join(","))].join("\n");
+  try{await navigator.clipboard.writeText(csv);$("mCsv").textContent="Copiado. Pégalo en Excel o Google Sheets."}catch(e){$("mCsv").textContent="Tu navegador no permitió copiar."}});
+
+iniciar();
+}
+</script>
+</body>
+</html>
