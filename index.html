@@ -151,7 +151,7 @@ a{color:inherit}.wrap{width:min(1200px,100% - 2*max(5vw,16px));margin-inline:aut
       <label>Tipo de público<select name="publico"><option>Niñas y adolescentes</option><option>Colegio o liceo (curso mixto)</option><option>Organización o empresa</option><option>Personas mayores</option><option>Otra comunidad</option></select></label>
       <label>Cantidad aproximada de personas<input name="cantidad" inputmode="numeric"></label>
       <label class="full">¿Qué te gustaría trabajar?<textarea name="tema" rows="3" placeholder="Por ejemplo: programación básica, ciberseguridad, robótica, uso seguro de redes sociales"></textarea></label>
-      <div class="full"><button class="btn" type="submit">Preparar solicitud</button></div>
+      <div class="full"><button class="btn" type="submit">Enviar solicitud</button></div>
       <div class="out" id="out" role="status"></div>
     </form>
   </div>
@@ -411,13 +411,26 @@ if(!still){
   });
 }
 
-/* Formulario de solicitud: arma el correo (etapa 1, sin base de datos) */
+/* Formulario de solicitud: se guarda en Supabase. Si falla, ofrece enviarla por correo. */
+const SUPABASE_URL="https://ddfeunxpdcedkowkqjba.supabase.co";
+const SUPABASE_KEY="PEGA_AQUI_LA_CLAVE_PUBLICA";
 const form=document.getElementById("solicitar"),out=document.getElementById("out");
-form.addEventListener("submit",e=>{
+form.addEventListener("submit",async e=>{
   e.preventDefault();
   const f=new FormData(form),need=["inst","nombre","correo"];
   const miss=need.filter(k=>!String(f.get(k)||"").trim());
   if(miss.length){out.className="out on";out.innerHTML="<strong>Completa institución, persona de contacto y correo.</strong>";form.querySelector(`[name=${miss[0]}]`).focus();return}
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(String(f.get("correo")).trim())){out.className="out on";out.innerHTML="<strong>Revisa el correo: parece incompleto.</strong>";form.querySelector("[name=correo]").focus();return}
+  const fila={institucion:String(f.get("inst")).trim(),contacto:String(f.get("nombre")).trim(),correo:String(f.get("correo")).trim(),comuna:String(f.get("comuna")||"").trim(),publico:String(f.get("publico")||""),cantidad:String(f.get("cantidad")||"").trim(),tema:String(f.get("tema")||"").trim()};
+  const btn=form.querySelector("button[type=submit]");
+  if(!SUPABASE_KEY.startsWith("PEGA_")){
+    btn.disabled=true;btn.textContent="Enviando…";
+    try{
+      const r=await fetch(SUPABASE_URL+"/rest/v1/solicitudes",{method:"POST",headers:{"apikey":SUPABASE_KEY,"Authorization":"Bearer "+SUPABASE_KEY,"Content-Type":"application/json","Prefer":"return=minimal"},body:JSON.stringify(fila)});
+      if(r.ok){form.reset();out.className="out on";out.innerHTML="<strong>¡Gracias! Recibimos tu solicitud.</strong> El equipo MMT te escribirá al correo que indicaste para coordinar el taller.";btn.disabled=false;btn.textContent="Enviar solicitud";return}
+    }catch(err){}
+    btn.disabled=false;btn.textContent="Enviar solicitud";
+  }
   const body=`Institución: ${f.get("inst")}\nContacto: ${f.get("nombre")}\nCorreo: ${f.get("correo")}\nComuna: ${f.get("comuna")}\nPúblico: ${f.get("publico")}\nCantidad aprox.: ${f.get("cantidad")}\nTema: ${f.get("tema")}`;
   const href="mailto:mujerestic@duoc.cl?subject="+encodeURIComponent("Solicitud de taller MMT – "+f.get("inst"))+"&body="+encodeURIComponent(body);
   out.className="out on";
