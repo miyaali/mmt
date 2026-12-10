@@ -106,6 +106,24 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;p
 td select{min-height:36px;padding:4px 8px;font-size:14px;width:auto}
 @media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{border:0;padding:3px 0;display:flow-root}.stack td::before{content:attr(data-l);float:left;width:7.5em;color:var(--muted);font-size:12px}}
 .sec{margin-top:26px}
+.mes{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:6px;align-items:end;height:170px}.mes div{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;font-size:12px;color:var(--muted)}.mes i{display:block;width:100%;border-radius:6px 6px 0 0;background:linear-gradient(180deg,var(--acc),#7fd8f0);min-height:2px;print-color-adjust:exact;-webkit-print-color-adjust:exact}.mes b{font-size:12px;color:var(--ink)}
+.meta{display:grid;grid-template-columns:minmax(0,230px) minmax(0,1fr) 130px;gap:12px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line);font-size:14px}.meta .pb{height:14px;background:var(--lav);border-radius:8px;overflow:hidden}.meta .pb i{display:block;height:100%;background:var(--acc);print-color-adjust:exact;-webkit-print-color-adjust:exact}.meta .pb i.ok{background:#2e9e5b}.meta em{font-style:normal;text-align:right;font-weight:700}
+.bar i{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+.filtros{display:grid;grid-template-columns:2fr repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}
+.printonly{display:none}
+@media(max-width:760px){.filtros{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.meta{grid-template-columns:1fr 90px}.meta .pb{grid-column:1/-1}}
+@media print{
+  :root{color-scheme:light}
+  body{background:#fff}
+  .top,.dtabs,.noprint,#hola,#rolTxt,#pMio,#pAct,#pCoord{display:none!important}
+  .printonly{display:block}
+  .dash{padding:0}
+  .card{break-inside:avoid;border:1px solid #d8cfe6}
+  .stats{grid-template-columns:repeat(4,1fr)!important}
+  .grid2{grid-template-columns:1fr 1fr!important}
+  @page{size:A4;margin:14mm}
+}
 </style>
 <main id="vPanel" class="dash hide">
   <div class="wrap">
@@ -167,26 +185,85 @@ td select{min-height:36px;padding:4px 8px;font-size:14px;width:auto}
         <div class="card"><h3>Por eje</h3><div class="bars" id="porEje"></div></div>
         <div class="card"><h3>Por sede</h3><div class="bars" id="porSede"></div></div>
       </div>
-      <div class="card sec">
-        <h2>Registrar una actividad</h2>
+      <div class="card sec" id="cardAct">
+        <h2 id="actTit">Registrar una actividad</h2>
         <form class="form" id="fAct" novalidate>
+          <label>Nombre de la actividad<input name="titulo" maxlength="200" required></label>
+          <div class="grid3">
+            <label>Tipo de actividad<select name="tipo" id="selTipo"></select></label>
+            <label>Eje<select name="eje"><option>Comunidad Mujeres TIC</option><option>Vocación de Niñas en TIC</option><option>Transferencia del programa</option></select></label>
+            <label>Estado<select name="estado"><option>Realizada</option><option>Planificación</option><option>En curso</option><option>Suspendida</option></select></label>
+          </div>
           <div class="grid3">
             <label>Fecha<input name="fecha" type="date" required></label>
-            <label>Sede<select name="sede" id="selSede3" required></select></label>
-            <label>Eje<select name="eje"><option>Comunidad Mujeres TIC</option><option>Vocación de Niñas en TIC</option><option>Transferencia del programa</option></select></label>
+            <label>Fecha de término (opcional)<input name="fecha_fin" type="date"></label>
+            <label>Modalidad<select name="modalidad"><option>Presencial</option><option>Online</option><option>Híbrida</option></select></label>
+          </div>
+          <div class="grid3">
+            <label>Sede organizadora<select name="sede" id="selSede3" required></select></label>
+            <label>Comuna<input name="comuna" maxlength="80"></label>
+            <label>Lugar<input name="lugar" maxlength="200" placeholder="Ej.: auditorio de la sede"></label>
           </div>
           <div class="grid2">
-            <label>Nombre de la actividad<input name="titulo" maxlength="200" required></label>
-            <label>Participantes (aprox.)<input name="participantes" type="number" min="0" inputmode="numeric"></label>
+            <label>Colegio u organización (si aplica)<input name="institucion" maxlength="200"></label>
+            <label>Encargadas o encargados<input name="encargados" maxlength="300" placeholder="Nombres separados por coma"></label>
+          </div>
+          <div class="grid3">
+            <label>Participantes totales<input name="participantes" type="number" min="0" inputmode="numeric"></label>
+            <label>Mujeres participantes<input name="mujeres" type="number" min="0" inputmode="numeric"></label>
+            <label>Niñas de colegio<input name="ninas" type="number" min="0" inputmode="numeric"></label>
+          </div>
+          <div class="grid2">
+            <label>Otras sedes participantes (opcional)<input name="sedes_participantes" maxlength="500"></label>
+            <label>Enlace a fotos o evidencias<input name="evidencias_url" type="url" maxlength="500" placeholder="https://"></label>
           </div>
           <label>Descripción breve<textarea name="descripcion" rows="2" maxlength="2000"></textarea></label>
-          <button class="btn sm" type="submit" style="justify-self:start">Registrar actividad</button>
+          <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn sm" type="submit" id="actBtn">Registrar actividad</button><button class="btn alt sm hide" type="button" id="actCancel">Cancelar edición</button></div>
           <div id="mAct"></div>
         </form>
       </div>
       <div class="card sec">
-        <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:end"><h2 style="margin:0">Actividades registradas</h2><label style="min-width:220px">Filtrar por sede<select id="filtroSede"><option value="">Todas las sedes</option></select></label></div>
-        <div class="scroll" style="margin-top:12px"><table class="stack"><thead><tr><th>Fecha</th><th>Sede</th><th>Actividad</th><th>Eje</th><th class="n">Part.</th><th></th></tr></thead><tbody id="tAct"></tbody></table></div>
+        <h2 style="margin:0">Actividades registradas</h2>
+        <div class="filtros">
+          <label>Buscar<input id="fBusca" placeholder="Nombre, colegio o encargada"></label>
+          <label>Sede<select id="filtroSede"><option value="">Todas</option></select></label>
+          <label>Tipo<select id="fTipo"><option value="">Todos</option></select></label>
+          <label>Estado<select id="fEstado"><option value="">Todos</option><option>Realizada</option><option>Planificación</option><option>En curso</option><option>Suspendida</option></select></label>
+        </div>
+        <p class="note" id="actCount"></p>
+        <div class="scroll"><table class="stack"><thead><tr><th>Fecha</th><th>Sede</th><th>Actividad</th><th>Tipo</th><th>Estado</th><th class="n">Part.</th><th></th></tr></thead><tbody id="tAct"></tbody></table></div>
+      </div>
+    </section>
+
+    <!-- MÉTRICAS: equipo -->
+    <section id="pMet" class="hide">
+      <div class="card noprint" style="display:flex;gap:12px;flex-wrap:wrap;align-items:end">
+        <label>Año<select id="mAnio"></select></label>
+        <label>Sede<select id="mSede"><option value="">Todas las sedes</option></select></label>
+        <button class="btn sm" type="button" id="btnInforme">Descargar informe (PDF)</button>
+        <button class="btn alt sm" type="button" id="btnCsvAct">Descargar actividades (Excel)</button>
+        <button class="btn alt sm hide" type="button" id="btnCsvCom">Descargar comunidad (Excel)</button>
+      </div>
+      <p class="note noprint">El informe se abre en la ventana de impresión: elige «Guardar como PDF».</p>
+      <div id="informe" class="sec">
+        <div class="printonly"><p style="margin:0;font-weight:700;color:#7a3fd0">Más Mujeres en las TICs · Duoc UC</p></div>
+        <h2 id="infTit" style="font-size:28px;margin-bottom:4px"></h2>
+        <p class="note" id="infSub"></p>
+        <div class="stats" id="kpis" style="row-gap:12px"></div>
+        <div class="card sec"><h3 id="metasTit">Avance de metas</h3><div id="metasAv"></div></div>
+        <div class="grid2 sec">
+          <div class="card"><h3>Actividades realizadas por mes</h3><div class="mes" id="porMes"></div></div>
+          <div class="card"><h3>Actividades por tipo</h3><div class="bars" id="porTipo"></div></div>
+        </div>
+        <div class="grid2 sec">
+          <div class="card"><h3>Actividades por sede</h3><div class="bars" id="porSedeM"></div></div>
+          <div class="card"><h3>Voluntarias registradas por sede</h3><div class="bars" id="volSede"></div></div>
+        </div>
+        <div class="grid2 sec">
+          <div class="card"><h3>Actividades por eje</h3><div class="bars" id="porEjeM"></div></div>
+          <div class="card"><h3>Seguidores en redes sociales</h3><div class="bars" id="redesM"></div></div>
+        </div>
+        <div class="card sec"><h3>Actividades por responsable</h3><div class="bars" id="porResp"></div></div>
       </div>
     </section>
 
@@ -205,9 +282,25 @@ td select{min-height:36px;padding:4px 8px;font-size:14px;width:auto}
         <div class="scroll"><table class="stack"><thead><tr><th>Fecha</th><th>Persona</th><th>Tipo</th><th>Mensaje</th><th>Estado</th></tr></thead><tbody id="tPed"></tbody></table></div>
       </div>
       <div class="card sec">
-        <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:end"><h2 style="margin:0">Personas de la comunidad</h2><button class="btn alt sm" type="button" id="copiarCsv">Copiar actividades como CSV</button></div>
+        <h2>Personas de la comunidad</h2>
         <p class="note" id="mCsv"></p>
         <div class="scroll"><table class="stack"><thead><tr><th>Nombre</th><th>Correo</th><th>Tipo</th><th>Sede</th><th>Rol</th></tr></thead><tbody id="tPer"></tbody></table></div>
+      </div>
+      <div class="card sec">
+        <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:end"><h2 style="margin:0">Metas del año</h2><label>Año<select id="metaAnio"></select></label></div>
+        <p class="note">Deja en blanco las metas que no apliquen. El avance se calcula solo en la pestaña Métricas.</p>
+        <form id="fMetas" novalidate>
+          <div class="grid3" id="metasNac"></div>
+          <h3 class="sec">Meta de actividades por sede</h3>
+          <div class="grid3" id="metasSede"></div>
+          <button class="btn sm sec" type="submit">Guardar metas</button>
+          <div id="mMetas"></div>
+        </form>
+      </div>
+      <div class="card sec">
+        <h2>Redes sociales</h2>
+        <p class="note">Actualiza los seguidores cuando quieras; el gráfico de Métricas usa estos números.</p>
+        <div class="scroll"><table class="stack"><thead><tr><th>Red</th><th class="n">Seguidores</th><th>Actualizado</th><th></th></tr></thead><tbody id="tRedes"></tbody></table></div>
       </div>
     </section>
   </div>
@@ -224,6 +317,10 @@ const SUPABASE_URL="https://ddfeunxpdcedkowkqjba.supabase.co";
 const ENLACE_MAGICO=true; /* Cambiar a true cuando el envío de correos (Brevo) esté configurado. */
 const SEDES=["Alameda","Antonio Varas","Campus Online","Concepción","Liceo Politécnico Andes","Maipú","Melipilla","Nacimiento","Padre Alonso de Ovalle","Plaza Norte","Plaza Oeste","Plaza Vespucio","Puente Alto","Puerto Montt","San Bernardo","San Carlos de Apoquindo","San Joaquín","Valparaíso","Viña del Mar"];
 const EJES=["Comunidad Mujeres TIC","Vocación de Niñas en TIC","Transferencia del programa"];
+const TIPOS_ACT=["Talleres o actividades a colegios","Taller interno","Reunión/Encuentro/Capacitación","Eventos/reuniones de titulados","Charla o webinar","Feria o stand","Competencia o hackathon","Mentoría","Coaching","Difusión en redes o medios","Otro"];
+const TIPO_COLEGIO="Talleres o actividades a colegios";
+const INDICADORES=[["actividades","Actividades realizadas"],["actividades_colegios","Actividades con colegios"],["colegios","Colegios visitados"],["ninas","Niñas de colegio impactadas"],["mujeres","Mujeres participantes"],["participaciones","Participaciones totales"],["mentorias","Mentorías realizadas"],["coaching","Coaching realizados"],["voluntarias","Voluntarias registradas"]];
+const MESES=["Ene","Feb","Mar","Abr","May","Jun","Jul","Ago","Sep","Oct","Nov","Dic"];
 const ROLES={voluntaria:"Voluntaria",embajadora:"Embajadora",lider:"Líder",docente_lider:"Docente líder",coordinacion:"Coordinación"};
 const TIPOS={estudiante:"Estudiante Duoc UC",docente:"Docente Duoc UC",externa:"Titulada o correo externo"};
 
@@ -246,6 +343,8 @@ const traduce=e=>{const m=String(e&&e.message||e);
 $("selSede").innerHTML=`<option value="">Elige tu sede</option>`+opts(SEDES);
 $("selSede3").innerHTML=opts(SEDES);
 $("filtroSede").innerHTML+=opts(SEDES);
+$("selTipo").innerHTML=opts(TIPOS_ACT);$("fTipo").innerHTML+=opts(TIPOS_ACT);$("mSede").innerHTML+=opts(SEDES);
+{const y=new Date().getFullYear(),ys=[];for(let a=y+1;a>=2019;a--)ys.push(String(a));$("mAnio").innerHTML=ys.map(a=>`<option${a===String(y)?" selected":""}>${a}</option>`).join("");$("metaAnio").innerHTML=$("mAnio").innerHTML}
 
 let sb,yo=null,perfil=null,acts=[];
 
@@ -310,16 +409,16 @@ async function cargarPanel(){
   $("hola").textContent="Hola, "+(perfil.nombre||"voluntaria").split(" ")[0];
   $("rolTxt").textContent=ROLES[perfil.rol]+" · "+TIPOS[perfil.tipo]+(perfil.sede?" · Sede "+perfil.sede:"");
   const tabs=[["pMio","Mi espacio"]];
-  if(esEquipo())tabs.push(["pAct","Actividades"]);
+  if(esEquipo())tabs.push(["pAct","Actividades"],["pMet","Métricas"]);
   if(esCoord())tabs.push(["pCoord","Coordinación"]);
   $("dtabs").innerHTML=tabs.map(([id,t])=>`<button type="button" role="tab" data-p="${id}">${t}${id==="pCoord"?' <span class="badge" id="bTab">0</span>':""}</button>`).join("");
   pintaMio();
-  if(esEquipo())await cargarActs();
-  if(esCoord())await cargarCoord();
+  if(esEquipo()){await cargarMetricasBase();await cargarActs()}
+  if(esCoord()){await cargarCoord();pintaMetasForm();pintaRedes()}
   let ini="pMio";try{const g=localStorage.getItem("mmt_tab");if(tabs.some(t=>t[0]===g))ini=g}catch(e){}
   verTab(ini)}
 
-function verTab(id){for(const b of $("dtabs").children)b.setAttribute("aria-selected",b.dataset.p===id);["pMio","pAct","pCoord"].forEach(p=>$(p).classList.toggle("hide",p!==id));try{localStorage.setItem("mmt_tab",id)}catch(e){}}
+function verTab(id){if(id==="pMet")pintaMetricas();for(const b of $("dtabs").children)b.setAttribute("aria-selected",b.dataset.p===id);["pMio","pAct","pMet","pCoord"].forEach(p=>$(p).classList.toggle("hide",p!==id));try{localStorage.setItem("mmt_tab",id)}catch(e){}}
 $("dtabs").addEventListener("click",e=>{const b=e.target.closest("button");if(b)verTab(b.dataset.p)});
 
 /* Mi espacio */
@@ -353,25 +452,74 @@ $("fPedido").addEventListener("submit",async e=>{e.preventDefault();const f=e.ta
   if(error){msg("mPedido",traduce(error));return}f.reset();msg("mPedido","Pedido enviado. Coordinación te contactará.",true);cargarPedidos()});
 
 /* Actividades */
-async function cargarActs(){const {data}=await sb.from("actividades").select("*").order("fecha",{ascending:false});acts=data||[];pintaActs()}
-function barras(el,pares){const max=Math.max(1,...pares.map(p=>p[1]));$(el).innerHTML=pares.length?pares.map(([n,v])=>`<div class="bar"><span>${esc(n)}</span><div><i style="width:${v/max*100}%"></i></div><em>${v}</em></div>`).join(""):`<p class="note">Sin datos todavía.</p>`}
+let editId=null;
+const num=v=>v===""||v==null?null:Math.max(0,parseInt(v,10)||0);
+async function cargarActs(){const {data}=await sb.from("actividades").select("*").order("fecha",{ascending:false});acts=data||[];pintaActs();if(!$("pMet").classList.contains("hide"))pintaMetricas()}
+function barras(el,pares){const max=Math.max(1,...pares.map(p=>p[1]));$(el).innerHTML=pares.some(p=>p[1]>0)?pares.map(([n,v])=>`<div class="bar"><span>${esc(n)}</span><div><i style="width:${v/max*100}%"></i></div><em>${typeof v==="number"?v.toLocaleString("es-CL"):v}</em></div>`).join(""):`<p class="note">Sin datos todavía.</p>`}
 function pintaActs(){
-  const fs=$("filtroSede").value,lista=fs?acts.filter(a=>a.sede===fs):acts;
-  const part=lista.reduce((s,a)=>s+(a.participantes||0),0),sedes=new Set(lista.map(a=>a.sede)).size,anio=String(new Date().getFullYear());
-  $("actStats").innerHTML=[[lista.length,"actividades registradas"],[lista.filter(a=>String(a.fecha).startsWith(anio)).length,"en "+anio],[part.toLocaleString("es-CL"),"participantes aprox."],[sedes,"sedes con registro"]].map(([n,t])=>`<div class="card stat"><b>${n}</b><span>${t}</span></div>`).join("");
-  barras("porEje",EJES.map(e=>[e,lista.filter(a=>a.eje===e).length]));
-  const ps={};lista.forEach(a=>ps[a.sede]=(ps[a.sede]||0)+1);barras("porSede",Object.entries(ps).sort((a,b)=>b[1]-a[1]));
-  $("tAct").innerHTML=lista.length?lista.map(a=>`<tr><td data-l="Fecha">${fecha(a.fecha+"T12:00")}</td><td data-l="Sede">${esc(a.sede)}</td><td data-l="Actividad"><strong>${esc(a.titulo)}</strong>${a.descripcion?`<br><span class="note">${esc(a.descripcion)}</span>`:""}</td><td data-l="Eje">${esc(a.eje)}</td><td class="n" data-l="Part.">${a.participantes??""}</td><td>${(a.creada_por===yo.id||esCoord())?`<button class="btn alt sm" type="button" data-borrar="${a.id}">Borrar</button>`:""}</td></tr>`).join(""):`<tr><td colspan="6"><p class="note">Todavía no hay actividades registradas. Registra la primera arriba.</p></td></tr>`}
-$("filtroSede").addEventListener("change",pintaActs);
+  const fs=$("filtroSede").value,ft=$("fTipo").value,fe=$("fEstado").value,fb=$("fBusca").value.trim().toLowerCase();
+  const lista=acts.filter(a=>(!fs||a.sede===fs)&&(!ft||a.tipo===ft)&&(!fe||a.estado===fe)&&(!fb||[a.titulo,a.institucion,a.encargados].join(" ").toLowerCase().includes(fb)));
+  const real=lista.filter(a=>a.estado==="Realizada"),part=real.reduce((s,a)=>s+(a.participantes||0),0),anio=String(new Date().getFullYear());
+  $("actStats").innerHTML=[[real.length,"actividades realizadas"],[real.filter(a=>String(a.fecha).startsWith(anio)).length,"realizadas en "+anio],[part.toLocaleString("es-CL"),"participaciones"],[lista.filter(a=>a.estado==="Planificación"||a.estado==="En curso").length,"planificadas o en curso"]].map(([n,t])=>`<div class="card stat"><b>${n}</b><span>${t}</span></div>`).join("");
+  barras("porEje",EJES.map(e=>[e,real.filter(a=>a.eje===e).length]));
+  const ps={};real.forEach(a=>ps[a.sede]=(ps[a.sede]||0)+1);barras("porSede",Object.entries(ps).sort((a,b)=>b[1]-a[1]));
+  $("actCount").textContent=lista.length+" de "+acts.length+" actividades";
+  $("tAct").innerHTML=lista.length?lista.map(a=>`<tr><td data-l="Fecha">${fecha(a.fecha+"T12:00")}</td><td data-l="Sede">${esc(a.sede)}</td><td data-l="Actividad"><strong>${esc(a.titulo)}</strong>${a.institucion?`<br><span class="note">${esc(a.institucion)}</span>`:""}${a.evidencias_url&&/^https?:\/\//.test(a.evidencias_url)?` · <a class="note" href="${esc(a.evidencias_url)}" target="_blank" rel="noopener">evidencias</a>`:""}</td><td data-l="Tipo">${esc(a.tipo||"")}</td><td data-l="Estado"><span class="chip">${esc(a.estado||"")}</span></td><td class="n" data-l="Part.">${a.participantes??""}</td><td>${(a.creada_por===yo.id||esCoord())?`<button class="btn alt sm" type="button" data-editar="${a.id}">Editar</button> <button class="btn alt sm" type="button" data-borrar="${a.id}">Borrar</button>`:""}</td></tr>`).join(""):`<tr><td colspan="7"><p class="note">No hay actividades con esos filtros.</p></td></tr>`}
+["filtroSede","fTipo","fEstado"].forEach(id=>$(id).addEventListener("change",pintaActs));$("fBusca").addEventListener("input",pintaActs);
 $("fAct").fecha.value=hoy();
+function modoEdicion(a){const f=$("fAct");editId=a?a.id:null;
+  if(a){for(const k of ["titulo","tipo","eje","estado","fecha","fecha_fin","modalidad","sede","comuna","lugar","institucion","encargados","participantes","mujeres","ninas","sedes_participantes","evidencias_url","descripcion"])if(f[k])f[k].value=a[k]??"";
+    if(a.tipo&&!TIPOS_ACT.includes(a.tipo))f.tipo.insertAdjacentHTML("beforeend",`<option>${esc(a.tipo)}</option>`),f.tipo.value=a.tipo;
+    for(const k of ["tipo","eje","estado","modalidad","sede"])if(f[k].selectedIndex<0)f[k].selectedIndex=0;}
+  else{f.reset();f.fecha.value=hoy();if(perfil.sede&&SEDES.includes(perfil.sede))f.sede.value=perfil.sede}
+  $("actTit").textContent=a?"Editar actividad":"Registrar una actividad";$("actBtn").textContent=a?"Guardar cambios":"Registrar actividad";$("actCancel").classList.toggle("hide",!a);msg("mAct","");
+  if(a)$("cardAct").scrollIntoView({behavior:"smooth",block:"start"})}
+$("actCancel").addEventListener("click",()=>modoEdicion(null));
 $("fAct").addEventListener("submit",async e=>{e.preventDefault();const f=e.target,t=f.titulo.value.trim();
-  if(!f.fecha.value){msg("mAct","Indica la fecha.");return}if(t.length<3){msg("mAct","Escribe el nombre de la actividad.");return}
-  const p=f.participantes.value===""?null:Math.max(0,parseInt(f.participantes.value,10)||0);
-  const {error}=await sb.from("actividades").insert({fecha:f.fecha.value,sede:f.sede.value,eje:f.eje.value,titulo:t,participantes:p,descripcion:f.descripcion.value.trim()||null});
-  if(error){msg("mAct",traduce(error));return}f.titulo.value="";f.participantes.value="";f.descripcion.value="";msg("mAct","Actividad registrada.",true);cargarActs()});
-$("tAct").addEventListener("click",async e=>{const b=e.target.closest("[data-borrar]");if(!b)return;
+  if(t.length<3){msg("mAct","Escribe el nombre de la actividad.");return}if(!f.fecha.value){msg("mAct","Indica la fecha.");return}
+  if(f.fecha_fin.value&&f.fecha_fin.value<f.fecha.value){msg("mAct","La fecha de término no puede ser anterior a la de inicio.");return}
+  const url=f.evidencias_url.value.trim();if(url&&!/^https?:\/\//i.test(url)){msg("mAct","El enlace de evidencias debe empezar con https://");return}
+  const fila={titulo:t,tipo:f.tipo.value,eje:f.eje.value,estado:f.estado.value,fecha:f.fecha.value,fecha_fin:f.fecha_fin.value||null,modalidad:f.modalidad.value,sede:f.sede.value,comuna:f.comuna.value.trim()||null,lugar:f.lugar.value.trim()||null,institucion:f.institucion.value.trim()||null,encargados:f.encargados.value.trim()||null,participantes:num(f.participantes.value),mujeres:num(f.mujeres.value),ninas:num(f.ninas.value),sedes_participantes:f.sedes_participantes.value.trim()||null,evidencias_url:url||null,descripcion:f.descripcion.value.trim()||null};
+  const b=$("actBtn");b.disabled=true;
+  const {error}=editId?await sb.from("actividades").update(fila).eq("id",editId):await sb.from("actividades").insert(fila);
+  b.disabled=false;if(error){msg("mAct",traduce(error));return}
+  const era=editId;modoEdicion(null);msg("mAct",era?"Cambios guardados.":"Actividad registrada.",true);cargarActs()});
+$("tAct").addEventListener("click",async e=>{const ed=e.target.closest("[data-editar]");if(ed){modoEdicion(acts.find(a=>String(a.id)===ed.dataset.editar));return}
+  const b=e.target.closest("[data-borrar]");if(!b)return;
   if(b.dataset.ok!=="1"){b.dataset.ok="1";b.textContent="¿Seguro? Borrar";return}
   const {error}=await sb.from("actividades").delete().eq("id",b.dataset.borrar);if(!error)cargarActs()});
+
+/* Métricas */
+let metas=[],redes=[],volSede=[];
+async function cargarMetricasBase(){const [m,r,v]=await Promise.all([sb.from("metas").select("*"),sb.from("redes").select("*").order("seguidores",{ascending:false}),sb.rpc("voluntarias_por_sede")]);metas=m.data||[];redes=r.data||[];volSede=v.data||[]}
+function calcular(lista,sede){const real=lista.filter(a=>a.estado==="Realizada");const col=real.filter(a=>a.tipo===TIPO_COLEGIO);
+  const vol=sede?(volSede.find(v=>v.sede===sede)||{total:0}).total:volSede.reduce((s,v)=>s+Number(v.total),0);
+  return{actividades:real.length,actividades_colegios:col.length,colegios:new Set(col.map(a=>(a.institucion||"").trim().toLowerCase()).filter(Boolean)).size,ninas:real.reduce((s,a)=>s+(a.ninas||0),0),mujeres:real.reduce((s,a)=>s+(a.mujeres||0),0),participaciones:real.reduce((s,a)=>s+(a.participantes||0),0),mentorias:real.filter(a=>a.tipo==="Mentoría").length,coaching:real.filter(a=>a.tipo==="Coaching").length,voluntarias:Number(vol),sedes:new Set(real.map(a=>a.sede)).size,planificadas:lista.filter(a=>a.estado==="Planificación"||a.estado==="En curso").length}}
+function pintaMetricas(){if(!esEquipo())return;
+  const anio=$("mAnio").value,sede=$("mSede").value;
+  const lista=acts.filter(a=>String(a.fecha).startsWith(anio)&&(!sede||a.sede===sede));const c=calcular(lista,sede);const real=lista.filter(a=>a.estado==="Realizada");
+  $("infTit").textContent="Avance del programa MMT "+anio+(sede?" · Sede "+sede:"");
+  $("infSub").textContent="Generado el "+new Date().toLocaleDateString("es-CL",{day:"numeric",month:"long",year:"numeric"})+" · Cuenta solo actividades con estado «Realizada»"+(c.planificadas?" · "+c.planificadas+" planificadas o en curso":"")+".";
+  $("kpis").innerHTML=[["actividades","Actividades realizadas"],["participaciones","Participaciones"],["mujeres","Mujeres participantes"],["ninas","Niñas de colegio"],["colegios","Colegios visitados"],["actividades_colegios","Actividades con colegios"],["voluntarias","Voluntarias registradas"],["sedes","Sedes con actividades"]].map(([k,t])=>`<div class="card stat"><b>${c[k].toLocaleString("es-CL")}</b><span>${t}</span></div>`).join("");
+  const ms=metas.filter(m=>String(m.anio)===anio&&(sede?m.sede===sede:m.sede==null));
+  $("metasTit").textContent="Avance de metas "+anio+(sede?" · "+sede:" · nacional");
+  $("metasAv").innerHTML=ms.length?INDICADORES.filter(([k])=>ms.some(m=>m.indicador===k)).map(([k,t])=>{const m=ms.find(x=>x.indicador===k),v=c[k],p=m.meta?Math.min(100,Math.round(v/m.meta*100)):0;return`<div class="meta"><span>${esc(t)}</span><div class="pb"><i class="${p>=100?"ok":""}" style="width:${p}%"></i></div><em>${v.toLocaleString("es-CL")} / ${m.meta.toLocaleString("es-CL")} · ${p}%</em></div>`}).join(""):`<p class="note">No hay metas definidas para ${esc(anio)}${sede?" en esta sede":""}. Coordinación las define en la pestaña Coordinación.</p>`;
+  const pm=Array(12).fill(0);real.forEach(a=>{const m=parseInt(String(a.fecha).slice(5,7),10)-1;if(m>=0)pm[m]++});const mx=Math.max(1,...pm);
+  $("porMes").innerHTML=pm.map((v,i)=>`<div><b>${v||""}</b><i style="height:${v/mx*120}px"></i>${MESES[i]}</div>`).join("");
+  const cnt=(arr,f)=>{const o={};arr.forEach(a=>{const k=f(a);if(k)o[k]=(o[k]||0)+1});return Object.entries(o).sort((a,b)=>b[1]-a[1])};
+  barras("porTipo",cnt(real,a=>a.tipo||"Sin tipo"));barras("porSedeM",cnt(real,a=>a.sede));barras("porEjeM",EJES.map(e=>[e,real.filter(a=>a.eje===e).length]));
+  barras("volSede",volSede.filter(v=>!sede||v.sede===sede).map(v=>[v.sede,Number(v.total)]));
+  barras("redesM",redes.map(r=>[r.nombre,r.seguidores]));
+  const resp={};real.forEach(a=>String(a.encargados||"").split(/[,;]/).map(x=>x.trim()).filter(Boolean).forEach(n=>resp[n]=(resp[n]||0)+1));barras("porResp",Object.entries(resp).sort((a,b)=>b[1]-a[1]).slice(0,15));
+  $("btnCsvCom").classList.toggle("hide",!esCoord())}
+$("mAnio").addEventListener("change",pintaMetricas);$("mSede").addEventListener("change",pintaMetricas);
+$("btnInforme").addEventListener("click",()=>{pintaMetricas();window.print()});
+function descargar(nombre,cols,filas){const q=v=>{const t=String(v??"");return /[";\n\r]/.test(t)?'"'+t.replace(/"/g,'""')+'"':t};
+  const csv="﻿"+[cols.map(c=>c[1]).join(";"),...filas.map(f=>cols.map(c=>q(f[c[0]])).join(";"))].join("\r\n");
+  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"}));a.download=nombre;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)}
+$("btnCsvAct").addEventListener("click",()=>{const anio=$("mAnio").value,sede=$("mSede").value;
+  descargar(`actividades_mmt_${anio}${sede?"_"+sede.replace(/\s+/g,"_"):""}.csv`,[["fecha","Fecha"],["fecha_fin","Fecha término"],["titulo","Actividad"],["tipo","Tipo"],["eje","Eje"],["estado","Estado"],["modalidad","Modalidad"],["sede","Sede"],["comuna","Comuna"],["lugar","Lugar"],["institucion","Colegio u organización"],["encargados","Encargadas"],["participantes","Participantes"],["mujeres","Mujeres"],["ninas","Niñas de colegio"],["sedes_participantes","Otras sedes"],["evidencias_url","Evidencias"],["descripcion","Descripción"]],acts.filter(a=>String(a.fecha).startsWith(anio)&&(!sede||a.sede===sede)))});
+$("btnCsvCom").addEventListener("click",()=>{if(!esCoord())return;descargar("comunidad_mmt.csv",[["nombre","Nombre"],["correo","Correo"],["tipo","Tipo"],["sede","Sede"],["carrera","Carrera"],["rol","Rol"],["creado","Fecha de registro"]],personas.map(p=>({...p,tipo:TIPOS[p.tipo],rol:ROLES[p.rol],creado:String(p.creado_en).slice(0,10)})))});
 
 /* Coordinación */
 let personas=[];
@@ -397,9 +545,18 @@ $("pCoord").addEventListener("click",async e=>{const a=e.target.closest("[data-a
   if(a)r=await sb.rpc("asignar_rol",{uid:a.dataset.apr,nuevo:a.dataset.rol});else if(c)r=await sb.rpc("rechazar_rol",{uid:c.dataset.rech});else return;
   if(r.error)alertar(traduce(r.error));await cargarCoord()});
 function alertar(t){$("mCsv").textContent=t}
-$("copiarCsv").addEventListener("click",async()=>{const {data}=await sb.from("actividades").select("fecha,sede,eje,titulo,participantes,descripcion").order("fecha");
-  const q=v=>'"'+String(v??"").replace(/"/g,'""')+'"';const csv=["fecha,sede,eje,actividad,participantes,descripcion",...(data||[]).map(a=>[a.fecha,a.sede,a.eje,a.titulo,a.participantes,a.descripcion].map(q).join(","))].join("\n");
-  try{await navigator.clipboard.writeText(csv);$("mCsv").textContent="Copiado. Pégalo en Excel o Google Sheets."}catch(e){$("mCsv").textContent="Tu navegador no permitió copiar."}});
+function pintaMetasForm(){const anio=$("metaAnio").value,de=(k,sd)=>{const m=metas.find(x=>String(x.anio)===anio&&x.indicador===k&&(x.sede??null)===(sd??null));return m?m.meta:""};
+  $("metasNac").innerHTML=INDICADORES.map(([k,t])=>`<label>${esc(t)}<input type="number" min="0" inputmode="numeric" data-ind="${k}" value="${de(k)}"></label>`).join("");
+  $("metasSede").innerHTML=SEDES.map(sd=>`<label>${esc(sd)}<input type="number" min="0" inputmode="numeric" data-sede="${esc(sd)}" value="${de("actividades",sd)}"></label>`).join("")}
+$("metaAnio").addEventListener("change",pintaMetasForm);
+$("fMetas").addEventListener("submit",async e=>{e.preventDefault();const anio=parseInt($("metaAnio").value,10),up=[],del=[];
+  $("fMetas").querySelectorAll("input").forEach(i=>{const ind=i.dataset.ind||"actividades",sd=i.dataset.sede||null,ex=metas.find(x=>x.anio===anio&&x.indicador===ind&&(x.sede??null)===sd);
+    if(i.value==="")ex&&del.push(ex.id);else up.push({anio,indicador:ind,sede:sd,meta:Math.max(0,parseInt(i.value,10)||0)})});
+  let r=up.length?await sb.from("metas").upsert(up,{onConflict:"anio,indicador,sede"}):{};if(!r.error&&del.length)r=await sb.from("metas").delete().in("id",del);
+  if(r.error){msg("mMetas",traduce(r.error));return}await cargarMetricasBase();pintaMetasForm();msg("mMetas","Metas guardadas.",true)});
+function pintaRedes(){$("tRedes").innerHTML=redes.map(r=>`<tr><td data-l="Red">${r.url&&/^https?:\/\//.test(r.url)?`<a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.nombre)}</a>`:esc(r.nombre)}</td><td class="n" data-l="Seguidores"><input type="number" min="0" style="width:120px;min-height:36px" data-red="${r.id}" value="${r.seguidores}"></td><td data-l="Actualizado">${fecha(r.actualizado+"T12:00")}</td><td><button class="btn alt sm" type="button" data-gred="${r.id}">Guardar</button></td></tr>`).join("")}
+$("tRedes").addEventListener("click",async e=>{const b=e.target.closest("[data-gred]");if(!b)return;const v=parseInt($("tRedes").querySelector(`[data-red="${b.dataset.gred}"]`).value,10);
+  const {error}=await sb.from("redes").update({seguidores:Math.max(0,v||0),actualizado:hoy()}).eq("id",b.dataset.gred);b.textContent=error?"Error":"Guardado";if(!error){await cargarMetricasBase();pintaRedes()}});
 
 iniciar();
 }
