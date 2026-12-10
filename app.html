@@ -125,6 +125,12 @@ td select{min-height:36px;padding:4px 8px;font-size:14px;width:auto}
             <button class="btn sm" type="submit" style="justify-self:start">Guardar cambios</button>
             <div id="mPerfil"></div>
           </form>
+          <form class="form" id="fClave" novalidate style="margin-top:20px;padding-top:16px;border-top:1px solid var(--line)">
+            <h3 style="margin:0">Cambiar contraseña</h3>
+            <label>Nueva contraseña (mínimo 8 caracteres)<input name="clave" type="password" autocomplete="new-password" minlength="8"></label>
+            <button class="btn alt sm" type="submit" style="justify-self:start">Cambiar contraseña</button>
+            <div id="mClave"></div>
+          </form>
         </div>
         <div class="card">
           <h2>Quiero tener un rol en mi sede</h2>
@@ -215,7 +221,7 @@ td select{min-height:36px;padding:4px 8px;font-size:14px;width:auto}
 /* ===== CONFIGURACIÓN ===== */
 const SUPABASE_URL="https://ddfeunxpdcedkowkqjba.supabase.co";
 /* La clave pública se lee desde index.html, para tenerla en un solo lugar. */
-const ENLACE_MAGICO=false; /* Cambiar a true cuando el envío de correos (Brevo) esté configurado. */
+const ENLACE_MAGICO=true; /* Cambiar a true cuando el envío de correos (Brevo) esté configurado. */
 const SEDES=["Alameda","Antonio Varas","Campus Online","Concepción","Liceo Politécnico Andes","Maipú","Melipilla","Nacimiento","Padre Alonso de Ovalle","Plaza Norte","Plaza Oeste","Plaza Vespucio","Puente Alto","Puerto Montt","San Bernardo","San Carlos de Apoquindo","San Joaquín","Valparaíso","Viña del Mar"];
 const EJES=["Comunidad Mujeres TIC","Vocación de Niñas en TIC","Transferencia del programa"];
 const ROLES={voluntaria:"Voluntaria",embajadora:"Embajadora",lider:"Líder",docente_lider:"Docente líder",coordinacion:"Coordinación"};
@@ -272,7 +278,7 @@ $("olvide").addEventListener("click",async()=>{const c=$("fEntrar").correo.value
   if(!ENLACE_MAGICO){msg("mEntrar","Por ahora escribe a mujerestic@duoc.cl para recuperar tu acceso. Pronto podrás recibir un enlace a tu correo.");return}
   if(!c){msg("mEntrar","Escribe tu correo arriba y vuelve a pulsar «¿Olvidaste tu contraseña?».");return}
   const {error}=await sb.auth.signInWithOtp({email:c,options:{shouldCreateUser:false,emailRedirectTo:location.origin+location.pathname}});
-  msg("mEntrar",error?traduce(error):"Te enviamos un enlace para entrar. Revisa tu correo (y la carpeta de spam).",!error)});
+  msg("mEntrar",error?traduce(error):"Te enviamos un enlace para entrar. Revisa tu correo (y la carpeta de spam). Una vez dentro puedes cambiar tu contraseña en Mi perfil.",!error)});
 
 $("fCrear").addEventListener("submit",async e=>{e.preventDefault();const f=e.target,b=f.querySelector("[type=submit]");msg("mCrear","");
   const nombre=f.nombre.value.trim(),correo=f.correo.value.trim(),clave=f.clave.value,sede=f.sede.value;
@@ -284,7 +290,7 @@ $("fCrear").addEventListener("submit",async e=>{e.preventDefault();const f=e.tar
   const {data,error}=await sb.auth.signUp({email:correo,password:clave,options:{data:{nombre,sede,carrera:f.carrera.value.trim()},emailRedirectTo:location.origin+location.pathname}});
   b.disabled=false;
   if(error){msg("mCrear",traduce(error));return}
-  if(!data.session){msg("mCrear","Cuenta creada. Revisa tu correo para confirmarla y luego entra.",true);return}
+  if(!data.session){msg("mCrear","Cuenta creada. Te enviamos un correo para confirmarla: ábrelo y pulsa «Confirmar mi cuenta». Si no lo ves, revisa spam.",true);return}
   f.reset();yo=data.user;await cargarPanel()});
 
 $("salir").addEventListener("click",async()=>{await sb.auth.signOut();mostrarAcceso()});
@@ -335,6 +341,10 @@ $("fPerfil").addEventListener("submit",async e=>{e.preventDefault();const f=e.ta
   const {error}=await sb.from("perfiles").update(cambios).eq("id",yo.id);
   if(error){msg("mPerfil",traduce(error));return}Object.assign(perfil,cambios);msg("mPerfil","Perfil actualizado.",true);
   $("hola").textContent="Hola, "+(perfil.nombre||"voluntaria").split(" ")[0]});
+$("fClave").addEventListener("submit",async e=>{e.preventDefault();const f=e.target,c=f.clave.value;
+  if(c.length<8){msg("mClave","La contraseña debe tener al menos 8 caracteres.");return}
+  const {error}=await sb.auth.updateUser({password:c});
+  if(error){msg("mClave",traduce(error));return}f.reset();msg("mClave","Contraseña actualizada.",true)});
 async function cargarPedidos(){const {data}=await sb.from("pedidos").select("*").eq("perfil",yo.id).order("creado_en",{ascending:false});
   $("misPedidos").innerHTML=data&&data.length?`<ul style="padding-left:18px;margin:0">${data.map(p=>`<li><strong>${p.tipo==="mentoria"?"Mentoría":"Consulta"}</strong> · ${fecha(p.creado_en)} · <span class="chip">${esc(p.estado)}</span><br><span class="note">${esc(p.mensaje)}</span></li>`).join("")}</ul>`:`<p class="note">Aún no tienes pedidos.</p>`}
 $("fPedido").addEventListener("submit",async e=>{e.preventDefault();const f=e.target,m=f.mensaje.value.trim();
