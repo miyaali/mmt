@@ -249,6 +249,23 @@ td select{min-height:36px;padding:4px 8px;font-size:14px;width:auto}
         <p class="note" id="actCount"></p>
         <div class="scroll"><table class="stack"><thead><tr><th>Fecha</th><th>Sede</th><th>Actividad</th><th>Tipo</th><th>Estado</th><th class="n">Part.</th><th></th></tr></thead><tbody id="tAct"></tbody></table></div>
       </div>
+      <div class="card sec" id="cardFoto">
+        <h2>Foto del equipo de tu sede</h2>
+        <p class="note">Aparece en el mapa de sedes de la página pública. Usa una foto horizontal, con buena luz y en la que se vea al equipo. Se reduce automáticamente antes de subirla.</p>
+        <form class="form" id="fFoto" novalidate>
+          <div class="grid2">
+            <label>Sede<select name="sede" id="selSede4"></select></label>
+            <label>Foto (JPG, PNG o WebP)<input name="foto" type="file" accept="image/jpeg,image/png,image/webp"></label>
+          </div>
+          <div class="grid2" style="align-items:start">
+            <div><p class="note" style="margin:0 0 6px">Foto actual</p><div id="fotoActual" class="note">Sin foto todavía.</div></div>
+            <div><p class="note" style="margin:0 0 6px">Nueva foto</p><img id="fotoPrev" alt="Vista previa de la nueva foto" class="hide" style="width:100%;max-width:360px;border-radius:12px"></div>
+          </div>
+          <label style="display:flex;gap:10px;align-items:flex-start;font-weight:500"><input type="checkbox" name="ok" style="width:20px;height:20px;min-height:0;flex:none;margin-top:2px">Confirmo que todas las personas de la foto autorizaron su publicación en la página de MMT.</label>
+          <button class="btn sm" type="submit" style="justify-self:start">Subir foto</button>
+          <div id="mFoto"></div>
+        </form>
+      </div>
     </section>
 
     <!-- MÉTRICAS: equipo -->
@@ -366,7 +383,7 @@ const traduce=e=>{const m=String(e&&e.message||e);
   return"No se pudo completar: "+m};
 
 $("selSede").innerHTML=`<option value="">Elige tu sede</option>`+opts(SEDES);
-$("selSede3").innerHTML=opts(SEDES);
+$("selSede3").innerHTML=opts(SEDES);$("selSede4").innerHTML=opts(SEDES);
 $("filtroSede").innerHTML+=opts(SEDES);
 $("selTipo").innerHTML=opts(TIPOS_ACT);$("fTipo").innerHTML+=opts(TIPOS_ACT);$("mSede").innerHTML+=opts(SEDES);
 {const y=new Date().getFullYear(),ys=[];for(let a=y+1;a>=2019;a--)ys.push(String(a));$("mAnio").innerHTML=ys.map(a=>`<option${a===String(y)?" selected":""}>${a}</option>`).join("");$("metaAnio").innerHTML=$("mAnio").innerHTML}
@@ -438,7 +455,7 @@ async function cargarPanel(){
   if(esCoord())tabs.push(["pCoord","Coordinación"]);
   $("dtabs").innerHTML=tabs.map(([id,t])=>`<button type="button" role="tab" data-p="${id}">${t}${id==="pCoord"?' <span class="badge" id="bTab">0</span>':""}</button>`).join("");
   pintaMio();
-  if(esEquipo()){await cargarMetricasBase();await cargarActs()}
+  if(esEquipo()){await cargarMetricasBase();await cargarActs();if(perfil.sede&&SEDES.includes(perfil.sede))$("selSede4").value=perfil.sede;verFotoActual()}
   if(esCoord()){await cargarCoord();pintaMetasForm();pintaRedes()}
   let ini="pMio";try{const g=localStorage.getItem("mmt_tab");if(tabs.some(t=>t[0]===g))ini=g}catch(e){}
   verTab(ini)}
@@ -527,6 +544,27 @@ $("tAct").addEventListener("click",async e=>{const ed=e.target.closest("[data-ed
   const b=e.target.closest("[data-borrar]");if(!b)return;
   if(b.dataset.ok!=="1"){b.dataset.ok="1";b.textContent="¿Seguro? Borrar";return}
   const {error}=await sb.from("actividades").delete().eq("id",b.dataset.borrar);if(!error)cargarActs()});
+
+/* Foto del equipo por sede */
+const slug=t=>t.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+let fotoBlob=null;
+async function verFotoActual(){const sd=$("selSede4").value;const {data}=await sb.from("fotos_sedes").select("url,actualizado").eq("sede",sd).maybeSingle();
+  $("fotoActual").innerHTML=data&&/^https:\/\//.test(data.url)?`<img src="${esc(data.url)}" alt="Foto actual del equipo de ${esc(sd)}" style="width:100%;max-width:360px;border-radius:12px"><br><span class="note">Actualizada el ${fecha(data.actualizado)}</span>`:"Sin foto todavía."}
+$("selSede4").addEventListener("change",verFotoActual);
+$("fFoto").foto.addEventListener("change",async e=>{const f=e.target.files[0];fotoBlob=null;$("fotoPrev").classList.add("hide");msg("mFoto","");if(!f)return;
+  if(!/^image\/(jpeg|png|webp)$/.test(f.type)){msg("mFoto","El archivo debe ser JPG, PNG o WebP.");return}
+  try{const bmp=await createImageBitmap(f);const k=Math.min(1,1600/Math.max(bmp.width,bmp.height));const c=document.createElement("canvas");c.width=Math.round(bmp.width*k);c.height=Math.round(bmp.height*k);c.getContext("2d").drawImage(bmp,0,0,c.width,c.height);
+    fotoBlob=await new Promise(r=>c.toBlob(r,"image/jpeg",.85));$("fotoPrev").src=URL.createObjectURL(fotoBlob);$("fotoPrev").classList.remove("hide")}catch(err){msg("mFoto","No se pudo leer la imagen. Prueba con otra foto.")}});
+$("fFoto").addEventListener("submit",async e=>{e.preventDefault();const f=e.target,sd=f.sede.value;
+  if(!fotoBlob){msg("mFoto","Elige una foto primero.");return}if(!f.ok.checked){msg("mFoto","Confirma que las personas de la foto autorizaron su publicación.");return}
+  const b=f.querySelector("[type=submit]");b.disabled=true;msg("mFoto","Subiendo…",true);
+  const path=`sedes/${slug(sd)}-${Date.now()}.jpg`;
+  const up=await sb.storage.from("fotos-sedes").upload(path,fotoBlob,{contentType:"image/jpeg",upsert:false});
+  if(up.error){b.disabled=false;msg("mFoto",traduce(up.error));return}
+  const url=sb.storage.from("fotos-sedes").getPublicUrl(path).data.publicUrl;
+  const {error}=await sb.from("fotos_sedes").upsert({sede:sd,url,subida_por:yo.id,actualizado:new Date().toISOString()});
+  b.disabled=false;if(error){msg("mFoto",traduce(error));return}
+  f.reset();if(perfil.sede&&SEDES.includes(perfil.sede))f.sede.value=perfil.sede;else f.sede.value=sd;fotoBlob=null;$("fotoPrev").classList.add("hide");msg("mFoto","Foto publicada. Ya se ve en el mapa de sedes de la página.",true);verFotoActual()});
 
 /* Métricas */
 let metas=[],redes=[],volSede=[];
