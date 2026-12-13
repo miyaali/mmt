@@ -672,8 +672,6 @@ function pintaRedes(){$("tRedes").innerHTML=redes.map(r=>`<tr><td data-l="Red">$
 $("tRedes").addEventListener("click",async e=>{const b=e.target.closest("[data-gred]");if(!b)return;const v=parseInt($("tRedes").querySelector(`[data-red="${b.dataset.gred}"]`).value,10);
   const {error}=await sb.from("redes").update({seguidores:Math.max(0,v||0),actualizado:hoy()}).eq("id",b.dataset.gred);b.textContent=error?"Error":"Guardado";if(!error){await cargarMetricasBase();pintaRedes()}});
 
-iniciar();
-}
 
 /* Contenidos de las páginas Academia STEAM, Mentorías y LPA */
 const RUTAS_ACAD=["Arduino y electrónica","Apps móviles","Proyectos tecnológicos","Programación y web","Inteligencia artificial","Ciberseguridad","Diseño y creatividad digital"];
@@ -716,6 +714,9 @@ $("tCont").addEventListener("click",async e=>{const t=e.target.closest("button")
   if(t.dataset.cpub){const x=conts.find(x=>String(x.id)===t.dataset.cpub);r=await sb.from("recursos").update({publicado:!x.publicado}).eq("id",x.id)}
   else if(t.dataset.cdel){if(t.dataset.ok!=="1"){t.dataset.ok="1";t.textContent="¿Seguro? Borrar";return}r=await sb.from("recursos").delete().eq("id",t.dataset.cdel)}
   if(r&&r.error)msg("mCont",traduce(r.error));cargarCont()});
+
+iniciar();
+}
 </script>
 </body>
 </html>
