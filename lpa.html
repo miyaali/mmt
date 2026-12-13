@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>MMT en el Liceo Politécnico Andes · Más Mujeres en las TICs · Duoc UC</title>
-<meta name="claude:search" content="Página del Liceo Politécnico Andes dentro del sitio de Más Mujeres en las TICs de Duoc UC. Muestra la foto del equipo, la página MMT del liceo hecha en Canva y su material y experiencias. Estilo pastel lavanda y celeste con ventanas retro.">
-<meta name="description" content="Más Mujeres en las TICs en el Liceo Politécnico Andes: su página, su equipo, material y experiencias.">
+<title>Más Mujeres LPA · Más Mujeres en las TICs · Duoc UC</title>
+<meta name="claude:search" content="Página de la comunidad Más Mujeres LPA del Liceo Politécnico Andes dentro del sitio de Más Mujeres en las TICs de Duoc UC. Presenta la comunidad, sus objetivos, los talleres Entretejidas, EmpoderArte y Ritmo y Confianza, oportunidades y mentorías. Estilo pastel lavanda y celeste con ventanas retro.">
+<meta name="description" content="Comunidad Más Mujeres del Liceo Politécnico Andes: objetivos, talleres, mentorías y actividades junto a Más Mujeres en las TICs de Duoc UC.">
 <meta name="theme-color" content="#2b1145">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -82,6 +82,24 @@ a{color:inherit}.wrap{width:min(1200px,100% - 2*max(5vw,16px));margin-inline:aut
 .foot{background:var(--grad);border-top:1px solid var(--line)}.foot .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px;align-items:center}
 .foot nav{display:flex;flex-wrap:wrap;gap:8px}.foot nav a{min-height:44px;display:inline-flex;align-items:center;padding:0 14px;border-radius:999px;background:var(--card);border:1px solid var(--line);text-decoration:none;font-weight:600;font-size:14px}
 @media(max-width:760px){.phero .wrap{grid-template-columns:1fr}}
+
+.duo{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(20px,4vw,48px);align-items:start}@media(max-width:860px){.duo{grid-template-columns:1fr}}
+.pasos.tres{grid-template-columns:repeat(3,minmax(0,1fr))}@media(max-width:860px){.pasos.tres{grid-template-columns:1fr}}
+.check{list-style:none;padding:0;margin:14px 0;display:grid;gap:10px}.check li{position:relative;padding-left:30px}.check li::before{content:"✦";position:absolute;left:4px;top:0;color:var(--acc);font-weight:800}
+.prog{display:flex;flex-direction:column;gap:8px}.prog h3,.tall h3{margin:4px 0 0}.prog p,.tall p{margin:0;color:var(--muted);font-size:15px}.tall{display:flex;flex-direction:column;gap:8px}
+.obj .card b{font-size:30px}.obj .card h3{margin:8px 0 6px}.obj .card p{margin:0;color:var(--muted);font-size:15px}
+.crono{list-style:none;padding:0;margin:24px 0 0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;counter-reset:c}
+.crono li{border:2px solid var(--ink);border-radius:var(--r);background:var(--card);padding:16px;display:flex;flex-direction:column;gap:6px}.crono b{font:800 20px Manrope,sans-serif;color:var(--acc)}.crono span{font-size:14px;font-weight:600}
+@media(max-width:1000px){.crono{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:560px){.crono{grid-template-columns:1fr 1fr}}
+.ses{display:grid;gap:12px;margin-top:22px}.ses details{border:2px solid var(--ink);border-radius:var(--r);background:var(--card);padding:0 22px}
+.ses summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:14px;min-height:64px;font:800 19px Manrope,sans-serif}.ses summary::-webkit-details-marker{display:none}
+.ses summary b{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--ink);color:var(--bg);flex:none}
+.ses summary::after{content:"+";margin-left:auto;font-size:24px}.ses details[open] summary::after{content:"–"}
+.ses details>*:not(summary){max-width:75ch}.ses details[open]{padding-bottom:18px}.ses h4{margin:14px 0 4px;font:800 16px Manrope,sans-serif}.ses p{margin:0}
+.mini{margin:8px 0 14px;padding-left:20px;display:grid;gap:6px}
+.prog .chip,.tall .chip{align-self:flex-start}.grid.obj,.grid.progs{grid-template-columns:repeat(4,minmax(0,1fr))}@media(max-width:1000px){.grid.obj,.grid.progs{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.grid.obj,.grid.progs{grid-template-columns:1fr}}
+.curso{display:grid;grid-template-columns:1fr auto;gap:20px;align-items:center;border:2px solid var(--ink);border-radius:var(--r);background:var(--card);padding:clamp(20px,3vw,32px);box-shadow:8px 8px 0 var(--ink)}
+.curso h3{font-size:24px;margin:6px 0}.curso p{margin:0;color:var(--muted)}@media(max-width:760px){.curso{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -98,25 +116,66 @@ a{color:inherit}.wrap{width:min(1200px,100% - 2*max(5vw,16px));margin-inline:aut
 <section class="phero">
   <div class="wrap">
     <div>
-      <p class="tag">Comunidad MMT · Región Metropolitana</p>
-      <h1>Más Mujeres en las TICs en el Liceo Politécnico Andes</h1>
-      <p class="lead">El Liceo Politécnico Andes es parte de la red de sedes de Más Mujeres en las TICs. Aquí reunimos su página, su equipo y lo que han creado.</p>
-      <div class="cta"><a class="btn" href="#pagina">Ver su página</a><a class="btn alt" href="sedes.html">Ver en el mapa de sedes</a></div>
+      <p class="tag">Liceo Politécnico Andes · Región Metropolitana</p>
+      <h1>¡Bienvenidas a Más Mujeres LPA!</h1>
+      <p class="lead">El Liceo Politécnico Andes creó la <strong>Comunidad Mujer LPA</strong> para impulsar la participación de mujeres en las Tecnologías de la Información y la Comunicación. La idea nació en noviembre de 2023 y se presentó oficialmente un 22 de abril, de la mano de la profesora coordinadora Constanza Pizarro y de las estudiantes líderes del liceo.</p>
+      <div class="cta"><a class="btn" href="#talleres">Ver talleres</a><a class="btn alt" href="sedes.html">Ver en el mapa de sedes</a></div>
     </div>
     <div class="foto" id="fotoLpa"><span>Aquí irá la foto del equipo MMT del Liceo Politécnico Andes.<br>Las líderes la suben desde Acceso comunidad.</span></div>
   </div>
 </section>
 
-<section class="band" id="pagina">
+<section class="band">
   <div class="wrap">
-    <div class="sec-h"><div><h2>Página MMT del LPA</h2><p class="lead">El espacio que el equipo del liceo creó para su comunidad.</p></div></div>
-    <div class="grid" id="lpaGrid"><div class="vacio">Cargando…</div></div>
+    <h2>Nuestros objetivos</h2>
+    <p class="lead">Reducir la brecha de género en tecnología y comunicaciones es una tarea de todas y todos. 💪🌈</p>
+    <div class="grid obj" style="margin-top:24px">
+      <div class="card"><b aria-hidden="true">💻</b><h3>Más mujeres en TIC</h3><p>Fomentar su participación con capacitación y desarrollo de habilidades técnicas y blandas.</p></div>
+      <div class="card"><b aria-hidden="true">🌱</b><h3>Vocación de niñas en TIC</h3><p>Acercar a niñas y adolescentes de básica y media a las carreras de tecnología.</p></div>
+      <div class="card"><b aria-hidden="true">🤝</b><h3>Comunidad MMT</h3><p>Una red de apoyo que potencia el liderazgo y la comunicación, para que las participantes sean agentes de cambio entre sus pares.</p></div>
+      <div class="card"><b aria-hidden="true">📣</b><h3>Sensibilizar</h3><p>Visibilizar la desigualdad de género en las TIC y sumarse a organizaciones con el mismo foco.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band tbg" id="talleres">
+  <div class="wrap">
+    <h2>Talleres Más Mujeres LPA</h2>
+    <p class="lead">Espacios para conocerse, crear y ganar confianza, guiados por profesoras y profesores del liceo.</p>
+    <div class="grid" style="margin-top:24px">
+      <article class="card tall"><span class="chip">Comunidad</span><h3>«Entretejidas»</h3><p>Las profesoras enseñaron tejido a palillo y crochet. Partió con una dinámica rompehielos con un rollo de lana, en la que cada estudiante se presentó y compartió lo que la representa. También participaron docentes que intercambiaron técnicas con las estudiantes. Al cierre se reconoció a las profesoras Sonia Ferrada, Jennifher Gonzales y Constanza Pizarro por su compromiso.</p></article>
+      <article class="card tall"><span class="chip s">Creatividad</span><h3>«EmpoderArte»</h3><p>Taller de bisutería con piedras y alambre, dictado por la profesora Britany Silva junto a Constanza Pizarro, para explorar la creatividad e intercambiar experiencias en un ambiente colaborativo.</p></article>
+      <article class="card tall"><span class="chip p">Confianza</span><h3>«Ritmo y Confianza»</h3><p>Taller de percusión y música del profesor Daniel Espina y la profesora Constanza Pizarro, para fortalecer la confianza personal con trabajo en equipo y expresión artística.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap duo">
+    <div>
+      <h2>Oportunidades para las estudiantes</h2>
+      <p class="lead">El programa abre puertas más allá de la sala de clases.</p>
+      <ul class="check">
+        <li><strong>Bootcamps</strong> y exposiciones de proyectos finales.</li>
+        <li>Proyectos colaborativos en <strong>GitHub</strong> con profesoras y estudiantes universitarias, sobre desafíos globales como el clima, la equidad de género y la educación de calidad.</li>
+        <li><strong>Mentorías</strong> con mujeres de la comunidad MMT.</li>
+      </ul>
+      <div class="cta"><a class="btn" href="mentorias.html">Conocer las mentorías</a><a class="btn alt" href="https://beautifulpatterns.org/" target="_blank" rel="noopener">Patrones Hermosos ↗</a></div>
+    </div>
+    <div class="win" aria-hidden="true">
+      <header><i></i><i></i><i></i>proyecto_final.md</header>
+<pre class="code"><span class="c"># Equipo LPA</span>
+<span class="k">reto:</span> educación de calidad
+<span class="k">stack:</span> HTML · CSS · JS
+<span class="k">repo:</span> github.com/…
+<span class="k">estado:</span> ¡listo para exponer! ✨</pre>
+    </div>
   </div>
 </section>
 
 <section class="band tbg" id="mas" hidden>
   <div class="wrap">
-    <h2>Material y experiencias del LPA</h2>
+    <h2>Material, noticias y experiencias del LPA</h2>
     <div class="grid" id="masGrid" style="margin-top:22px"></div>
   </div>
 </section>
@@ -124,8 +183,8 @@ a{color:inherit}.wrap{width:min(1200px,100% - 2*max(5vw,16px));margin-inline:aut
 <section class="band dark">
   <div class="wrap">
     <h2>¿Eres parte del LPA?</h2>
-    <p class="lead">Crea tu cuenta en Acceso comunidad, elige la sede Liceo Politécnico Andes y súmate a las actividades del programa.</p>
-    <div class="cta"><a class="btn" href="app.html">Unirme a la comunidad</a><a class="btn alt" href="academia.html">Ir a la Academia STEAM</a></div>
+    <p class="lead">Crea tu cuenta en Acceso comunidad, elige la sede Liceo Politécnico Andes y súmate a las actividades. Síguenos en Instagram, LinkedIn y YouTube como @MasMujeresenlasTICs.</p>
+    <div class="cta"><a class="btn" href="app.html">Unirme a la comunidad</a><a class="btn alt" href="https://www.instagram.com/masmujeresenlastics/" target="_blank" rel="noopener">Instagram ↗</a></div>
   </div>
 </section>
 
@@ -133,7 +192,7 @@ a{color:inherit}.wrap{width:min(1200px,100% - 2*max(5vw,16px));margin-inline:aut
 <footer class="band foot">
   <div class="wrap">
     <div><strong>Más Mujeres en las TICs · Duoc UC</strong><br><a href="mailto:mujerestic@duoc.cl">mujerestic@duoc.cl</a></div>
-    <nav aria-label="Espacios MMT"><a href="conocenos.html">Conócenos</a><a href="talleres.html">Talleres</a><a href="voluntariado.html">Voluntariado</a><a href="sedes.html">Sedes</a><a href="academia.html">Academia STEAM</a><a href="mentorias.html">Mentorías</a><a href="agenda.html">Agenda</a><a href="lpa.html">MMT en el LPA</a></nav>
+    <nav aria-label="Espacios MMT"><a href="conocenos.html">Conócenos</a><a href="talleres.html">Talleres</a><a href="voluntariado.html">Voluntariado</a><a href="sedes.html">Sedes</a><a href="academia.html">Academia STEAM</a><a href="mentorias.html">Mentorías</a><a href="agenda.html">Agenda</a><a href="lpa.html">Más Mujeres LPA</a></nav>
   </div>
 </footer>
 <script>
@@ -168,10 +227,9 @@ const $=id=>document.getElementById(id);
 const SEDE="Liceo Politécnico Andes";
 (async()=>{try{const [d,f]=await Promise.all([recursos(["lpa"]),leer("fotos_sedes","select=url&sede=eq."+encodeURIComponent(SEDE)).catch(()=>[])]);
   if(f[0]&&okUrl(f[0].url))$("fotoLpa").innerHTML=`<img src="${esc(f[0].url)}" alt="Equipo MMT del Liceo Politécnico Andes">`;
-  const pag=d.filter(x=>x.tipo==="canva"||x.tipo==="enlace"),mas=d.filter(x=>x.tipo!=="canva"&&x.tipo!=="enlace");
-  $("lpaGrid").innerHTML=pag.length?pag.map((x,i)=>tarjetaCanva(x,i===0)).join(""):`<div class="vacio">Muy pronto podrás ver aquí la página MMT del Liceo Politécnico Andes.</div>`;
-  if(mas.length){$("mas").hidden=false;$("masGrid").innerHTML=mas.map(x=>x.tipo==="experiencia"?tarjetaExp(x):tarjetaMaterial(x)).join("")}
-}catch(e){sinConexion("lpaGrid")}})();
+  const mas=d.filter(x=>!/my\.canva\.site\/lpa/.test(x.url||""));
+  if(mas.length){$("mas").hidden=false;$("masGrid").innerHTML=mas.map(x=>x.tipo==="experiencia"?tarjetaExp(x):x.tipo==="canva"?tarjetaCanva(x):tarjetaMaterial(x)).join("")}
+}catch(e){}})();
 </script>
 </body>
 </html>
