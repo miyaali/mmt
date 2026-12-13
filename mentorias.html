@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mentorías · Más Mujeres en las TICs · Duoc UC</title>
-<meta name="claude:search" content="Página de Mentorías del programa Más Mujeres en las TICs de Duoc UC. Explica cómo pedir o dar una mentoría en cuatro pasos, muestra el sitio de mentorías hecho en Canva y reúne experiencias en tarjetas tipo testimonio. Estilo pastel lavanda y celeste con ventanas retro.">
-<meta name="description" content="Mentorías de Más Mujeres en las TICs: experiencias de mentoras y mentoreadas, el sitio de mentorías MMT y cómo pedir o dar una mentoría.">
+<meta name="claude:search" content="Página del Programa de Mentorías de Más Mujeres en las TICs de Duoc UC. Explica qué es una mentoría, el proceso en tres etapas, los programas con Sonda, WOM, EY y el Liceo Politécnico Andes, testimonios, documentos y contacto. Estilo pastel lavanda y celeste con ventanas retro.">
+<meta name="description" content="Programa de Mentorías Más Mujeres en las TICs de Duoc UC: qué son, cómo funcionan, programas con empresas, experiencias y documentos.">
 <meta name="theme-color" content="#2b1145">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -82,6 +82,24 @@ a{color:inherit}.wrap{width:min(1200px,100% - 2*max(5vw,16px));margin-inline:aut
 .foot{background:var(--grad);border-top:1px solid var(--line)}.foot .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px;align-items:center}
 .foot nav{display:flex;flex-wrap:wrap;gap:8px}.foot nav a{min-height:44px;display:inline-flex;align-items:center;padding:0 14px;border-radius:999px;background:var(--card);border:1px solid var(--line);text-decoration:none;font-weight:600;font-size:14px}
 @media(max-width:760px){.phero .wrap{grid-template-columns:1fr}}
+
+.duo{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(20px,4vw,48px);align-items:start}@media(max-width:860px){.duo{grid-template-columns:1fr}}
+.pasos.tres{grid-template-columns:repeat(3,minmax(0,1fr))}@media(max-width:860px){.pasos.tres{grid-template-columns:1fr}}
+.check{list-style:none;padding:0;margin:14px 0;display:grid;gap:10px}.check li{position:relative;padding-left:30px}.check li::before{content:"✦";position:absolute;left:4px;top:0;color:var(--acc);font-weight:800}
+.prog{display:flex;flex-direction:column;gap:8px}.prog h3,.tall h3{margin:4px 0 0}.prog p,.tall p{margin:0;color:var(--muted);font-size:15px}.tall{display:flex;flex-direction:column;gap:8px}
+.obj .card b{font-size:30px}.obj .card h3{margin:8px 0 6px}.obj .card p{margin:0;color:var(--muted);font-size:15px}
+.crono{list-style:none;padding:0;margin:24px 0 0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;counter-reset:c}
+.crono li{border:2px solid var(--ink);border-radius:var(--r);background:var(--card);padding:16px;display:flex;flex-direction:column;gap:6px}.crono b{font:800 20px Manrope,sans-serif;color:var(--acc)}.crono span{font-size:14px;font-weight:600}
+@media(max-width:1000px){.crono{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:560px){.crono{grid-template-columns:1fr 1fr}}
+.ses{display:grid;gap:12px;margin-top:22px}.ses details{border:2px solid var(--ink);border-radius:var(--r);background:var(--card);padding:0 22px}
+.ses summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:14px;min-height:64px;font:800 19px Manrope,sans-serif}.ses summary::-webkit-details-marker{display:none}
+.ses summary b{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--ink);color:var(--bg);flex:none}
+.ses summary::after{content:"+";margin-left:auto;font-size:24px}.ses details[open] summary::after{content:"–"}
+.ses details>*:not(summary){max-width:75ch}.ses details[open]{padding-bottom:18px}.ses h4{margin:14px 0 4px;font:800 16px Manrope,sans-serif}.ses p{margin:0}
+.mini{margin:8px 0 14px;padding-left:20px;display:grid;gap:6px}
+.prog .chip,.tall .chip{align-self:flex-start}.grid.obj,.grid.progs{grid-template-columns:repeat(4,minmax(0,1fr))}@media(max-width:1000px){.grid.obj,.grid.progs{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.grid.obj,.grid.progs{grid-template-columns:1fr}}
+.curso{display:grid;grid-template-columns:1fr auto;gap:20px;align-items:center;border:2px solid var(--ink);border-radius:var(--r);background:var(--card);padding:clamp(20px,3vw,32px);box-shadow:8px 8px 0 var(--ink)}
+.curso h3{font-size:24px;margin:6px 0}.curso p{margin:0;color:var(--muted)}@media(max-width:760px){.curso{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -98,60 +116,109 @@ a{color:inherit}.wrap{width:min(1200px,100% - 2*max(5vw,16px));margin-inline:aut
 <section class="phero">
   <div class="wrap">
     <div>
-      <p class="tag">Mentorías MMT</p>
+      <p class="tag">Programa de Mentorías MMT</p>
       <h1>Nadie llega sola: aprendemos acompañadas.</h1>
-      <p class="lead">En las mentorías, mujeres con más camino en tecnología acompañan a estudiantes y tituladas que están empezando. Aquí reunimos sus experiencias y cómo puedes ser parte.</p>
-      <div class="cta"><a class="btn" href="app.html">Pedir una mentoría</a><a class="btn alt" href="#experiencias">Leer experiencias</a></div>
+      <p class="lead">Una mentora con experiencia en tecnología te acompaña en un momento clave: titularte, conseguir tu práctica o tu primer trabajo en TI.</p>
+      <div class="cta"><a class="btn" href="app.html">Quiero recibir mentoría</a><a class="btn alt" href="#mentora">Quiero ser mentora</a></div>
     </div>
     <div class="win" aria-hidden="true">
       <header><i></i><i></i><i></i>mentoria.chat</header>
       <div style="padding:18px;display:grid;gap:10px;font-size:15px">
-        <p style="margin:0;justify-self:start;background:var(--lav);padding:10px 14px;border-radius:14px 14px 14px 4px;max-width:85%">Quiero postular a mi primera práctica en TI, ¿por dónde parto?</p>
-        <p style="margin:0;justify-self:end;background:var(--sky);padding:10px 14px;border-radius:14px 14px 4px 14px;max-width:85%">Partamos por tu portafolio. Yo te acompaño 💜</p>
-        <p style="margin:0;justify-self:start;background:var(--pink);padding:10px 14px;border-radius:14px 14px 14px 4px;max-width:85%">¡Gracias! Nos vemos el jueves.</p>
+        <p style="margin:0;justify-self:start;background:var(--lav);padding:10px 14px;border-radius:14px 14px 14px 4px;max-width:85%">Mi entrevista de práctica no salió como esperaba…</p>
+        <p style="margin:0;justify-self:end;background:var(--sky);padding:10px 14px;border-radius:14px 14px 4px 14px;max-width:85%">Revisemos juntas qué preguntaron y preparemos la próxima 💜</p>
+        <p style="margin:0;justify-self:start;background:var(--pink);padding:10px 14px;border-radius:14px 14px 14px 4px;max-width:85%">¡Quedé seleccionada como analista de datos! ✨</p>
       </div>
     </div>
   </div>
 </section>
 
 <section class="band">
+  <div class="wrap duo">
+    <div>
+      <h2>¿Qué es una mentoría?</h2>
+      <p class="lead">Es un vínculo en el que una persona con más experiencia, la <strong>mentora</strong>, orienta y apoya a otra que está por vivir una etapa importante, la <strong>mentorada</strong>.</p>
+      <p>Se comparten conocimientos, experiencias y habilidades que impulsan el crecimiento personal y profesional. No es una clase: es una conversación entre mujeres que se acompañan.</p>
+    </div>
+    <div class="grid" style="grid-template-columns:1fr 1fr">
+      <div class="card"><h3>Para mentoradas</h3><p class="note" style="font-size:15px">Estudiantes y tituladas de Duoc UC que quieren orientación para su práctica, su búsqueda laboral o su carrera en TI.</p></div>
+      <div class="card"><h3>Para mentoras</h3><p class="note" style="font-size:15px">Profesionales de la industria, tituladas y docentes que quieren compartir lo que han aprendido.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band tbg" id="proceso">
   <div class="wrap">
     <h2>Cómo funciona</h2>
-    <ol class="pasos" style="margin-top:24px">
-      <li><h3>Pide tu mentoría</h3><p>Entra a Acceso comunidad y, en Mi espacio, cuéntanos qué te gustaría trabajar.</p></li>
-      <li><h3>Te conectamos</h3><p>Coordinación revisa tu solicitud y te contacta con una mentora afín a tus intereses.</p></li>
-      <li><h3>Avanzan juntas</h3><p>Acuerdan objetivos y se reúnen para conversar sobre estudios, prácticas, proyectos o carrera.</p></li>
-      <li><h3>Comparte tu experiencia</h3><p>Al cerrar, tu historia puede inspirar a otras. Con tu permiso, la publicamos aquí.</p></li>
+    <p class="lead">Cada proceso tiene tres etapas.</p>
+    <ol class="pasos tres" style="margin-top:24px">
+      <li><h3>Reunión inicial</h3><p>Las mentoras y mentoradas seleccionadas se presentan, se conocen y se comprometen a participar de forma responsable.</p></li>
+      <li><h3>Tres mentorías personales</h3><p>Mentora y mentorada se reúnen en tres sesiones individuales y acuerdan sus objetivos. Después de cada una, ambas responden una breve encuesta de seguimiento.</p></li>
+      <li><h3>Reunión de cierre</h3><p>Un encuentro grupal en el que todas comparten sus experiencias y aprendizajes del proceso.</p></li>
     </ol>
   </div>
 </section>
 
-<section class="band tbg" id="sitio">
+<section class="band" id="programas">
   <div class="wrap">
-    <div class="sec-h"><div><h2>Sitio de mentorías MMT</h2><p class="lead">El sitio que creamos en Canva con todo sobre el programa de mentorías.</p></div></div>
-    <div class="grid" id="sitioGrid"><div class="vacio">Cargando…</div></div>
+    <h2>Programas de mentoría</h2>
+    <p class="lead">Trabajamos con empresas y comunidades para que cada mentorada encuentre a la mentora adecuada.</p>
+    <div class="grid progs" style="margin-top:24px">
+      <article class="card prog"><span class="chip">Desde 2022</span><h3>Impulsa+ con Sonda</h3><p>Junto al programa Sonda Mujeres, acercamos a estudiantes al mundo tecnológico antes de titularse, con mentoras que trabajan en Sonda.</p></article>
+      <article class="card prog"><span class="chip s">Estudiantes</span><h3>Mentorías WOM</h3><p>Profesionales de WOM acompañan a estudiantes de Duoc UC. Algunas mentoradas incluso vivieron un día de trabajo junto a su mentora.</p></article>
+      <article class="card prog"><span class="chip p">Tituladas</span><h3>Mentorías junto a EY</h3><p>Un programa pensado para tituladas que están dando sus primeros pasos profesionales en tecnología.</p></article>
+      <article class="card prog"><span class="chip">Escolares</span><h3>Liceo Politécnico Andes</h3><p>Mentorías para estudiantes del liceo, en conjunto con la <a href="lpa.html">comunidad Más Mujeres LPA</a>.</p></article>
+    </div>
+    <p class="note" style="margin-top:16px">Las convocatorias 2025 ya cerraron. Cuando abramos la próxima la publicaremos aquí, en la <a href="agenda.html">Agenda</a> y en nuestras redes.</p>
   </div>
 </section>
 
-<section class="band" id="experiencias">
+<section class="band tbg" id="experiencias">
   <div class="wrap">
-    <div class="sec-h"><div><h2>Experiencias de mentoría</h2><p class="lead">Lo que han vivido mentoras y mentoreadas de la comunidad.</p></div></div>
+    <div class="sec-h"><div><h2>Experiencias de mentoría</h2><p class="lead">Lo que han vivido mentoras y mentoradas de la comunidad.</p></div></div>
     <div class="grid" id="expGrid"><div class="vacio">Cargando experiencias…</div></div>
   </div>
 </section>
 
-<section class="band tbg" id="recursos" hidden>
+<section class="band" id="mentora">
+  <div class="wrap duo">
+    <div>
+      <h2>¿Quieres ser mentora?</h2>
+      <p class="lead">Si trabajas en tecnología, eres titulada o docente, tu experiencia puede cambiar el camino de otra mujer.</p>
+      <ul class="check">
+        <li>Te preparamos con un <strong>curso para mentoras</strong> antes de comenzar.</li>
+        <li>Son tres reuniones: coordinamos según tu disponibilidad.</li>
+        <li>Recibes las bases del programa con compromisos, cronograma y consentimiento.</li>
+      </ul>
+      <div class="cta"><a class="btn" href="mailto:mujerestic@duoc.cl?subject=Quiero%20ser%20mentora%20MMT">Quiero ser mentora</a><a class="btn alt" href="app.html">Pedir una mentoría</a></div>
+    </div>
+    <div class="card">
+      <h3>Qué incluyen las bases del programa</h3>
+      <ul class="check">
+        <li>Estructura del programa</li><li>Programas de mentoría del año</li><li>Postulación y prioridades</li>
+        <li>Requisitos para mentoradas</li><li>Compromisos y responsabilidades</li><li>Consentimiento para participar</li><li>Cronograma</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="band tbg" id="recursos">
   <div class="wrap">
-    <h2>Recursos para mentoras y mentoreadas</h2>
-    <div class="grid" id="recGrid" style="margin-top:22px"></div>
+    <h2>Documentos y recursos</h2>
+    <div class="grid" style="margin-top:22px">
+      <article class="card mat"><div class="chips"><span class="chip">Guía</span><span class="chip s">ES · EN</span></div><h3>Guía para mentorías de mujeres en STEM</h3><p>Manual creado con fondos de UNESCO-UNEVOC, liderado por la Subdirección de Internacionalización de Duoc UC, para crear programas de tutoría que promuevan la igualdad de género en STEM en América Latina. MMT aportó su experiencia en mentorías y la mirada de estudiantes en carreras históricamente masculinizadas.</p></article>
+      <article class="card mat"><div class="chips"><span class="chip">Formación</span></div><h3>Curso para mentoras</h3><p>Preparación para que te sientas cómoda y segura en tu rol antes de la primera reunión.</p></article>
+      <article class="card mat"><div class="chips"><span class="chip">Seguimiento</span></div><h3>Encuesta de seguimiento</h3><p>Se responde después de cada sesión, una para mentoradas y otra para mentoras, para que el programa acompañe cada proceso.</p></article>
+    </div>
+    <div class="grid" id="recGrid" style="margin-top:18px"></div>
+    <p class="note" style="margin-top:16px">¿Necesitas las bases, la guía o la encuesta? Escríbenos a <a href="mailto:mujerestic@duoc.cl">mujerestic@duoc.cl</a>.</p>
   </div>
 </section>
 
 <section class="band dark">
   <div class="wrap">
-    <h2>¿Quieres ser mentora?</h2>
-    <p class="lead">Si eres titulada, docente o estudiante con experiencia en tecnología, puedes acompañar a otras mujeres de la comunidad. Crea tu cuenta y escríbenos desde Mi espacio.</p>
-    <div class="cta"><a class="btn" href="app.html">Quiero ser mentora</a><a class="btn alt" href="academia.html">Ir a la Academia STEAM</a></div>
+    <h2>¿Dudas sobre las mentorías?</h2>
+    <p class="lead">Escríbenos y la coordinación de mentorías te responderá. Si ya tienes cuenta, también puedes pedir tu mentoría desde Mi espacio.</p>
+    <div class="cta"><a class="btn" href="mailto:mujerestic@duoc.cl?subject=Consulta%20mentor%C3%ADas%20MMT">Escribir a mujerestic@duoc.cl</a><a class="btn alt" href="app.html">Entrar a la comunidad</a></div>
   </div>
 </section>
 
@@ -159,7 +226,7 @@ a{color:inherit}.wrap{width:min(1200px,100% - 2*max(5vw,16px));margin-inline:aut
 <footer class="band foot">
   <div class="wrap">
     <div><strong>Más Mujeres en las TICs · Duoc UC</strong><br><a href="mailto:mujerestic@duoc.cl">mujerestic@duoc.cl</a></div>
-    <nav aria-label="Espacios MMT"><a href="conocenos.html">Conócenos</a><a href="talleres.html">Talleres</a><a href="voluntariado.html">Voluntariado</a><a href="sedes.html">Sedes</a><a href="academia.html">Academia STEAM</a><a href="mentorias.html">Mentorías</a><a href="agenda.html">Agenda</a><a href="lpa.html">MMT en el LPA</a></nav>
+    <nav aria-label="Espacios MMT"><a href="conocenos.html">Conócenos</a><a href="talleres.html">Talleres</a><a href="voluntariado.html">Voluntariado</a><a href="sedes.html">Sedes</a><a href="academia.html">Academia STEAM</a><a href="mentorias.html">Mentorías</a><a href="agenda.html">Agenda</a><a href="lpa.html">Más Mujeres LPA</a></nav>
   </div>
 </footer>
 <script>
@@ -192,11 +259,10 @@ const sinConexion=el=>{document.getElementById(el).innerHTML=`<div class="vacio"
 
 const $=id=>document.getElementById(id);
 (async()=>{try{const d=await recursos(["mentorias"]);
-  const sitio=d.filter(x=>x.tipo==="canva"),exp=d.filter(x=>x.tipo==="experiencia"),rec=d.filter(x=>x.tipo!=="canva"&&x.tipo!=="experiencia");
-  $("sitioGrid").innerHTML=sitio.length?sitio.map((x,i)=>tarjetaCanva(x,i===0)).join(""):`<div class="vacio">Muy pronto podrás ver aquí el sitio de mentorías MMT.</div>`;
-  $("expGrid").innerHTML=exp.length?exp.map(tarjetaExp).join(""):`<div class="vacio">Pronto publicaremos las primeras experiencias. ¿Fuiste mentora o mentoreada? Escríbenos a <a href="mailto:mujerestic@duoc.cl">mujerestic@duoc.cl</a>.</div>`;
-  if(rec.length){$("recursos").hidden=false;$("recGrid").innerHTML=rec.map(tarjetaMaterial).join("")}
-}catch(e){sinConexion("sitioGrid");sinConexion("expGrid")}})();
+  const exp=d.filter(x=>x.tipo==="experiencia"),rec=d.filter(x=>x.tipo!=="experiencia");
+  $("expGrid").innerHTML=exp.length?exp.map(tarjetaExp).join(""):`<div class="vacio">Pronto publicaremos las experiencias. ¿Fuiste mentora o mentorada? Escríbenos a <a href="mailto:mujerestic@duoc.cl">mujerestic@duoc.cl</a>.</div>`;
+  $("recGrid").innerHTML=rec.map(x=>x.tipo==="canva"?tarjetaCanva(x):tarjetaMaterial(x)).join("");
+}catch(e){sinConexion("expGrid")}})();
 </script>
 </body>
 </html>
