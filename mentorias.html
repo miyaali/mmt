@@ -173,12 +173,11 @@ async function recursos(secciones){return leer("recursos","select=*&publicado=eq
 /* Canva (diseños y sitios) y YouTube se pueden mostrar dentro de la página */
 function embedDe(u){try{const x=new URL(u);
   if(/(^|\.)canva\.com$/.test(x.hostname)&&/^\/design\/[^/]+\/[^/]+\/view/.test(x.pathname))return"https://www.canva.com"+x.pathname.replace(/\/+$/,"")+"?embed";
-  if(/\.canva\.site$/.test(x.hostname))return x.href;
   if(/(^|\.)youtube\.com$/.test(x.hostname)&&x.searchParams.get("v"))return"https://www.youtube-nocookie.com/embed/"+encodeURIComponent(x.searchParams.get("v"));
   if(x.hostname==="youtu.be")return"https://www.youtube-nocookie.com/embed"+x.pathname}catch(e){}return null}
 const donde=u=>{try{const h=new URL(u).hostname;return/canva/.test(h)?"Canva":/youtu/.test(h)?"YouTube":/github/.test(h)?"GitHub":/drive\.google|docs\.google/.test(h)?"Google Drive":/tinkercad/.test(h)?"Tinkercad":h.replace(/^www\./,"")}catch(e){return""}};
 function tarjetaCanva(r,grande){const e=okUrl(r.url)?embedDe(r.url):null;
-  return`<article class="cv${grande?" big":""}"><div class="prev"${e?` data-src="${esc(e)}"`:""}><b>MMT</b>${e?`<button class="btn ver" type="button">Ver aquí</button>`:""}</div>
+  return`<article class="cv${grande?" big":""}"><div class="prev"${e?` data-src="${esc(e)}"`:""}><b>MMT</b>${e?`<button class="btn ver" type="button">Ver aquí</button>`:okUrl(r.url)?`<a class="btn" href="${esc(r.url)}" target="_blank" rel="noopener">Visitar el sitio ↗</a>`:""}</div>
   <div class="tx"><h3>${esc(r.titulo)}</h3>${r.descripcion?`<p>${esc(r.descripcion)}</p>`:""}${okUrl(r.url)?`<a href="${esc(r.url)}" target="_blank" rel="noopener">Abrir en ${esc(donde(r.url))} ↗</a>`:""}</div></article>`}
 function tarjetaMaterial(r){
   return`<article class="card mat"><div class="chips">${r.categoria?`<span class="chip">${esc(r.categoria)}</span>`:""}${r.formato?`<span class="chip s">${esc(r.formato)}</span>`:""}${r.nivel?`<span class="chip p">${esc(r.nivel)}</span>`:""}</div>
