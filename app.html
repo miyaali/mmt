@@ -122,7 +122,7 @@ td select{min-height:36px;padding:4px 8px;font-size:14px;width:auto}
 @media print{
   :root{color-scheme:light}
   body{background:#fff}
-  .top,.dtabs,.noprint,#hola,#rolTxt,#pMio,#pAct,#pCoord{display:none!important}
+  .top,.dtabs,.noprint,#hola,#rolTxt,#pMio,#pAct,#pCont,#pCoord{display:none!important}
   .printonly{display:block}
   .dash{padding:0}
   .card{break-inside:avoid;border:1px solid #d8cfe6}
@@ -265,6 +265,43 @@ td select{min-height:36px;padding:4px 8px;font-size:14px;width:auto}
           <button class="btn sm" type="submit" style="justify-self:start">Subir foto</button>
           <div id="mFoto"></div>
         </form>
+      </div>
+    </section>
+
+    <!-- CONTENIDOS: equipo -->
+    <section id="pCont" class="hide">
+      <div class="card">
+        <h2 id="contTit">Publicar en la página</h2>
+        <p class="note" id="contNota"></p>
+        <form class="form" id="fCont" novalidate>
+          <div class="grid3">
+            <label>Página<select name="seccion"><option value="academia">Academia STEAM · material</option><option value="canva">Academia STEAM · páginas Canva</option><option value="mentorias">Mentorías</option><option value="lpa">MMT en el LPA</option></select></label>
+            <label>Tipo<select name="tipo"><option value="material">Material didáctico</option><option value="canva">Página o diseño de Canva</option><option value="experiencia">Experiencia de mentoría</option><option value="enlace">Enlace o recurso</option></select></label>
+            <label>Ruta o tema<select name="categoria"><option value="">Sin ruta</option></select></label>
+          </div>
+          <label>Título<input name="titulo" maxlength="160" required></label>
+          <label><span id="lblDesc">Descripción breve</span><textarea name="descripcion" rows="3" maxlength="1200"></textarea></label>
+          <label>Enlace (Canva, Drive, YouTube, GitHub…)<input name="url" type="url" placeholder="https://"></label>
+          <p class="note" style="margin:-6px 0 0">En Canva usa Compartir → Más → Insertar o «Ver enlace público». Los diseños y sitios de Canva y los videos de YouTube se pueden ver dentro de la página.</p>
+          <div class="grid3">
+            <label>Formato<select name="formato"><option value="">—</option><option>Guía o manual</option><option>Presentación</option><option>Video</option><option>Actividad o ficha</option><option>Código o proyecto</option><option>Plantilla</option></select></label>
+            <label>Nivel<select name="nivel"><option value="">—</option><option>Inicial</option><option>Intermedio</option><option>Avanzado</option></select></label>
+            <label>Sede<select name="sede" id="selSede5"><option value="">—</option></select></label>
+          </div>
+          <label>Autora o autoras (opcional)<input name="autora" maxlength="160" placeholder="Nombre como quieren aparecer"></label>
+          <label style="display:flex;gap:10px;align-items:flex-start;font-weight:500"><input type="checkbox" name="ok" style="width:20px;height:20px;min-height:0;flex:none;margin-top:2px">Confirmo que tengo permiso para compartir este contenido y, si aparecen nombres, fotos o testimonios, que esas personas autorizaron su publicación.</label>
+          <div id="contCoord" class="hide" style="display:flex;gap:20px;flex-wrap:wrap">
+            <label style="display:flex;gap:10px;align-items:center;font-weight:500"><input type="checkbox" name="publicado" style="width:20px;height:20px;min-height:0;flex:none;margin:0" checked>Publicar de inmediato</label>
+            <label style="display:flex;gap:10px;align-items:center;font-weight:500"><input type="checkbox" name="destacado" style="width:20px;height:20px;min-height:0;flex:none;margin:0">Destacar (aparece primero)</label>
+          </div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn sm" type="submit" id="contBtn">Enviar</button><button class="btn sm alt hide" type="button" id="contCancel">Cancelar edición</button></div>
+          <div id="mCont"></div>
+        </form>
+      </div>
+      <div class="card sec">
+        <h2 style="margin:0 0 10px">Contenidos</h2>
+        <p class="note">Páginas: <a href="academia.html" target="_blank">Academia STEAM</a> · <a href="mentorias.html" target="_blank">Mentorías</a> · <a href="lpa.html" target="_blank">MMT en el LPA</a></p>
+        <div class="scroll"><table class="stack"><thead><tr><th>Título</th><th>Página</th><th>Tipo</th><th>Estado</th><th></th></tr></thead><tbody id="tCont"></tbody></table></div>
       </div>
     </section>
 
@@ -451,16 +488,16 @@ async function cargarPanel(){
   $("hola").textContent="Hola, "+(perfil.nombre||"voluntaria").split(" ")[0];
   $("rolTxt").textContent=ROLES[perfil.rol]+" · "+TIPOS[perfil.tipo]+(perfil.sede?" · Sede "+perfil.sede:"");
   const tabs=[["pMio","Mi espacio"]];
-  if(esEquipo())tabs.push(["pAct","Actividades"],["pMet","Métricas"]);
+  if(esEquipo())tabs.push(["pAct","Actividades"],["pMet","Métricas"],["pCont","Contenidos"]);
   if(esCoord())tabs.push(["pCoord","Coordinación"]);
   $("dtabs").innerHTML=tabs.map(([id,t])=>`<button type="button" role="tab" data-p="${id}">${t}${id==="pCoord"?' <span class="badge" id="bTab">0</span>':""}</button>`).join("");
   pintaMio();
-  if(esEquipo()){await cargarMetricasBase();await cargarActs();if(perfil.sede&&SEDES.includes(perfil.sede))$("selSede4").value=perfil.sede;verFotoActual()}
+  if(esEquipo()){await cargarMetricasBase();await cargarActs();if(perfil.sede&&SEDES.includes(perfil.sede))$("selSede4").value=perfil.sede;verFotoActual();prepCont();cargarCont()}
   if(esCoord()){await cargarCoord();pintaMetasForm();pintaRedes()}
   let ini="pMio";try{const g=localStorage.getItem("mmt_tab");if(tabs.some(t=>t[0]===g))ini=g}catch(e){}
   verTab(ini)}
 
-function verTab(id){if(id==="pMet")pintaMetricas();for(const b of $("dtabs").children)b.setAttribute("aria-selected",b.dataset.p===id);["pMio","pAct","pMet","pCoord"].forEach(p=>$(p).classList.toggle("hide",p!==id));try{localStorage.setItem("mmt_tab",id)}catch(e){}}
+function verTab(id){if(id==="pMet")pintaMetricas();for(const b of $("dtabs").children)b.setAttribute("aria-selected",b.dataset.p===id);["pMio","pAct","pMet","pCont","pCoord"].forEach(p=>$(p).classList.toggle("hide",p!==id));try{localStorage.setItem("mmt_tab",id)}catch(e){}}
 $("dtabs").addEventListener("click",e=>{const b=e.target.closest("button");if(b)verTab(b.dataset.p)});
 
 /* Mi espacio */
@@ -637,6 +674,48 @@ $("tRedes").addEventListener("click",async e=>{const b=e.target.closest("[data-g
 
 iniciar();
 }
+
+/* Contenidos de las páginas Academia STEAM, Mentorías y LPA */
+const RUTAS_ACAD=["Arduino y electrónica","Apps móviles","Proyectos tecnológicos","Programación y web","Inteligencia artificial","Ciberseguridad","Diseño y creatividad digital"];
+const SECC={academia:"Academia STEAM",canva:"Academia · Canva",mentorias:"Mentorías",lpa:"LPA"};
+const TIPOC={material:"Material",canva:"Canva",experiencia:"Experiencia",enlace:"Enlace"};
+let conts=[],contEdit=null;
+function prepCont(){const f=$("fCont");f.categoria.innerHTML+=opts(RUTAS_ACAD);$("selSede5").innerHTML+=opts(SEDES);
+  $("contCoord").classList.toggle("hide",!esCoord());
+  $("contNota").textContent=esCoord()?"Como coordinación, lo que guardes con «Publicar de inmediato» aparece al tiro en la página.":"Lo que envíes queda pendiente hasta que coordinación lo revise y publique.";
+  $("contBtn").textContent=esCoord()?"Guardar":"Enviar a revisión";
+  const ajusta=()=>{const t=f.tipo.value,sc=f.seccion.value;
+    if(sc==="canva"&&t!=="canva")f.tipo.value="canva";
+    $("lblDesc").textContent=f.tipo.value==="experiencia"?"Testimonio (lo que vivió, en sus palabras)":"Descripción breve"};
+  f.seccion.addEventListener("change",()=>{if(f.seccion.value==="lpa")f.sede.value="Liceo Politécnico Andes";if(f.seccion.value==="mentorias"&&f.tipo.value==="material")f.tipo.value="experiencia";ajusta()});
+  f.tipo.addEventListener("change",ajusta);ajusta()}
+async function cargarCont(){const {data}=await sb.from("recursos").select("*").order("creado_en",{ascending:false});conts=data||[];
+  $("tCont").innerHTML=conts.length?conts.map(x=>{const mio=x.creado_por===yo.id;
+    const acc=esCoord()?`<button class="btn sm alt" type="button" data-cpub="${x.id}">${x.publicado?"Ocultar":"Publicar"}</button> <button class="btn sm alt" type="button" data-ced="${x.id}">Editar</button> <button class="btn sm alt" type="button" data-cdel="${x.id}">Borrar</button>`:(mio&&!x.publicado?`<button class="btn sm alt" type="button" data-cdel="${x.id}">Borrar</button>`:"");
+    return`<tr><td data-l="Título"><strong>${esc(x.titulo)}</strong>${x.destacado?' <span class="chip">Destacado</span>':""}${/^https:\/\//.test(x.url||"")?`<br><a class="note" href="${esc(x.url)}" target="_blank" rel="noopener">Abrir enlace ↗</a>`:""}</td><td data-l="Página">${esc(SECC[x.seccion]||x.seccion)}</td><td data-l="Tipo">${esc(TIPOC[x.tipo]||x.tipo)}${x.categoria?`<br><span class="note">${esc(x.categoria)}</span>`:""}</td><td data-l="Estado">${x.publicado?"Publicado":"Pendiente"}</td><td>${acc}</td></tr>`}).join(""):`<tr><td colspan="5" class="note">Todavía no hay contenidos.</td></tr>`}
+function editaCont(x){contEdit=x;const f=$("fCont");
+  if(!x){f.reset();$("contTit").textContent="Publicar en la página";$("contCancel").classList.add("hide");f.publicado.checked=true;return}
+  ["seccion","tipo","categoria","titulo","descripcion","url","formato","nivel","sede","autora"].forEach(k=>{f[k].value=x[k]??"";if(f[k].tagName==="SELECT"&&f[k].selectedIndex<0)f[k].selectedIndex=0});
+  f.publicado.checked=x.publicado;f.destacado.checked=x.destacado;f.ok.checked=true;
+  $("contTit").textContent="Editar contenido";$("contCancel").classList.remove("hide");f.scrollIntoView({behavior:"smooth",block:"start"})}
+$("contCancel").addEventListener("click",()=>{editaCont(null);msg("mCont","")});
+$("fCont").addEventListener("submit",async e=>{e.preventDefault();const f=e.target;msg("mCont","");
+  const fila={seccion:f.seccion.value,tipo:f.tipo.value,categoria:f.categoria.value||null,titulo:f.titulo.value.trim(),descripcion:f.descripcion.value.trim()||null,url:f.url.value.trim()||null,formato:f.formato.value||null,nivel:f.nivel.value||null,sede:f.sede.value||null,autora:f.autora.value.trim()||null};
+  if(fila.titulo.length<3){msg("mCont","Escribe un título.");return}
+  if(fila.url&&!/^https:\/\//.test(fila.url)){msg("mCont","El enlace debe comenzar con https://");return}
+  if(fila.tipo!=="experiencia"&&!fila.url){msg("mCont","Agrega el enlace al material o página.");return}
+  if(fila.tipo==="experiencia"&&!fila.descripcion){msg("mCont","Escribe el testimonio.");return}
+  if(!f.ok.checked){msg("mCont","Confirma que tienes permiso para compartirlo.");return}
+  if(esCoord()){fila.publicado=f.publicado.checked;fila.destacado=f.destacado.checked}
+  const b=$("contBtn");b.disabled=true;
+  const {error}=contEdit?await sb.from("recursos").update(fila).eq("id",contEdit.id):await sb.from("recursos").insert(fila);
+  b.disabled=false;if(error){msg("mCont",traduce(error));return}
+  const pub=esCoord()&&fila.publicado;editaCont(null);msg("mCont",pub?"Listo, ya se ve en la página.":"Enviado. Coordinación lo revisará antes de publicarlo.",true);cargarCont()});
+$("tCont").addEventListener("click",async e=>{const t=e.target.closest("button");if(!t)return;let r;
+  if(t.dataset.ced){editaCont(conts.find(x=>String(x.id)===t.dataset.ced));return}
+  if(t.dataset.cpub){const x=conts.find(x=>String(x.id)===t.dataset.cpub);r=await sb.from("recursos").update({publicado:!x.publicado}).eq("id",x.id)}
+  else if(t.dataset.cdel){if(t.dataset.ok!=="1"){t.dataset.ok="1";t.textContent="¿Seguro? Borrar";return}r=await sb.from("recursos").delete().eq("id",t.dataset.cdel)}
+  if(r&&r.error)msg("mCont",traduce(r.error));cargarCont()});
 </script>
 </body>
 </html>
