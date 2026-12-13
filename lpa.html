@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MMT en el Liceo Politécnico Andes · Más Mujeres en las TICs · Duoc UC</title>
+<meta name="claude:search" content="Página del Liceo Politécnico Andes dentro del sitio de Más Mujeres en las TICs de Duoc UC. Muestra la foto del equipo, la página MMT del liceo hecha en Canva y su material y experiencias. Estilo pastel lavanda y celeste con ventanas retro.">
+<meta name="description" content="Más Mujeres en las TICs en el Liceo Politécnico Andes: su página, su equipo, material y experiencias.">
+<meta name="theme-color" content="#2b1145">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Manrope:wght@600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: cálida, cercana e institucional; invita a colegios y aliados.
+   IDEA: un escritorio retro de computador, con ventanas que se abren para mostrar el programa.
+   PICTURE: ventana retro con código "ellas crean", destellos y etiquetas que siguen el mouse.
+   COLOUR y TYPE: lavanda #e9defa con celeste #cdeefa y rosado #fbe1ee; texto morado #2b1145; Manrope + DM Sans.
+   LAYOUT: menú fijo, bandas de ancho completo, tarjetas redondeadas y carpetas por año. */
+:root{color-scheme:light dark;--bg:light-dark(#fdfbff,#170a26);--ink:light-dark(#2b1145,#f3ecfb);--muted:light-dark(#62507a,#c7b8da);--lav:light-dark(#e9defa,#2e1a47);--sky:light-dark(#cdeefa,#123548);--pink:light-dark(#fbe1ee,#3f1934);--card:light-dark(#ffffff,#22123a);--line:light-dark(#e4d8f2,#3d2a57);--acc:light-dark(#7a3fd0,#c9a4ff);--grad:linear-gradient(120deg,var(--lav),var(--sky));--r:22px}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "DM Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Manrope,system-ui,sans-serif;line-height:1.08;text-wrap:balance;margin:0 0 .5em}h2{font-size:clamp(30px,4vw,44px)}h3{font-size:20px}
+a{color:inherit}.wrap{width:min(1200px,100% - 2*max(5vw,16px));margin-inline:auto}.band{padding-block:clamp(48px,7vw,96px)}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 22px;border-radius:999px;font-weight:700;text-decoration:none;border:2px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer;font:inherit;font-weight:700}.btn.alt{background:transparent;color:var(--ink)}.btn:focus-visible,a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.lead{font-size:18px;color:var(--muted);max-width:62ch}.note{font-size:13px;color:var(--muted)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;z-index:99;background:var(--card);padding:10px}
+.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:20px;min-height:72px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;margin-right:auto}.logo b{font:800 26px Manrope,sans-serif;letter-spacing:-1px}.logo small{font-size:11px;line-height:1.2;font-weight:700;color:var(--muted)}
+.nav{display:flex;gap:4px;flex-wrap:wrap}.nav a{padding:10px 12px;border-radius:999px;text-decoration:none;font-weight:600;font-size:15px}.nav a:hover{background:var(--lav)}
+.menu{display:none;width:46px;height:46px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:20px}
+@media(max-width:1100px){.menu{display:block}.nav{display:none;position:absolute;top:72px;left:0;right:0;flex-direction:column;background:var(--bg);padding:12px max(5vw,16px) 20px;border-bottom:1px solid var(--line)}.nav.open{display:flex}}
+
+@media(min-width:1101px){.nav{flex-wrap:nowrap;gap:2px}.nav a{padding:8px 9px;font-size:14px;white-space:nowrap}}@media(min-width:1101px) and (max-width:1300px){.logo small{display:none}}
+.nav a[aria-current=page]{background:var(--lav)}
+.phero{background:var(--grad);border-bottom:1px solid var(--line)}
+.phero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(24px,4vw,56px);align-items:center;padding-block:clamp(40px,6vw,84px)}
+.phero h1{font-size:clamp(36px,5vw,58px);letter-spacing:-1.5px}.tag{font-weight:700;color:var(--acc);margin:0 0 12px}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.win{border:2px solid var(--ink);border-radius:18px;overflow:hidden;background:var(--card);box-shadow:8px 8px 0 var(--ink)}
+.win>header{display:flex;align-items:center;gap:6px;background:var(--sky);padding:10px 14px;font-weight:800;border-bottom:2px solid var(--ink);font-size:14px}
+.win>header i{width:11px;height:11px;border-radius:50%;border:1.5px solid var(--ink);background:var(--pink)}.win>header i+i{background:var(--lav)}.win>header i+i+i{background:var(--card);margin-right:6px}
+.code{margin:0;padding:18px 20px;font:500 14px/1.7 ui-monospace,SFMono-Regular,Menlo,monospace;white-space:pre;overflow-x:auto}
+.code .k{color:var(--acc);font-weight:700}.code .c{color:var(--muted)}
+.sec-h{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px;margin-bottom:22px}.sec-h p{margin:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:18px}
+.card{border:1px solid var(--line);border-radius:var(--r);background:var(--card);padding:22px}
+.ruta{display:flex;flex-direction:column;gap:6px;text-align:left;font:inherit;color:inherit;cursor:pointer;border:2px solid var(--ink);border-radius:var(--r);background:var(--card);padding:20px;transition:transform .15s,box-shadow .15s}
+.ruta:hover,.ruta[aria-pressed=true]{transform:translate(-2px,-2px);box-shadow:5px 5px 0 var(--ink)}.ruta[aria-pressed=true]{background:var(--lav)}
+.ruta .ic{font-size:28px;line-height:1}.ruta h3{margin:4px 0 0;font-size:19px}.ruta p{margin:0;color:var(--muted);font-size:15px}.ruta small{margin-top:auto;padding-top:8px;font-weight:700;color:var(--acc)}
+.filtros{display:grid;grid-template-columns:2fr repeat(3,minmax(0,1fr));gap:10px;margin-bottom:20px}
+.filtros input,.filtros select{width:100%;min-height:46px;border:1px solid var(--line);border-radius:12px;padding:0 12px;background:var(--card);color:var(--ink);font:inherit}
+@media(max-width:760px){.filtros{grid-template-columns:1fr 1fr}.filtros input{grid-column:1/-1}}
+.mat{display:flex;flex-direction:column;gap:8px}.mat h3{margin:0;font-size:18px}.mat p{margin:0;color:var(--muted);font-size:15px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chip{display:inline-block;padding:3px 10px;border-radius:999px;background:var(--lav);font-size:12px;font-weight:700}.chip.s{background:var(--sky)}.chip.p{background:var(--pink)}
+.mat .btn{margin-top:auto;align-self:flex-start;min-height:40px;padding:0 16px;font-size:14px}
+.vacio{border:2px dashed var(--line);border-radius:var(--r);padding:26px;text-align:center;color:var(--muted)}
+.cv{display:flex;flex-direction:column;border:2px solid var(--ink);border-radius:var(--r);overflow:hidden;background:var(--card)}
+.cv .prev{position:relative;aspect-ratio:16/10;background:linear-gradient(135deg,var(--lav),var(--sky),var(--pink));display:grid;place-items:center;border-bottom:2px solid var(--ink)}
+.cv .prev iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.cv .prev b{font:800 40px Manrope,sans-serif;letter-spacing:-1px;opacity:.35}
+.cv .prev .btn{position:absolute;bottom:14px;left:14px;min-height:40px;font-size:14px}
+.cv .tx{padding:18px;display:flex;flex-direction:column;gap:8px;flex:1}.cv h3{margin:0;font-size:18px}.cv p{margin:0;color:var(--muted);font-size:15px}
+.cv .tx a{margin-top:auto;font-weight:700}
+.cv.big{grid-column:1/-1}.cv.big .prev{aspect-ratio:16/9}
+.exp{margin:0;position:relative;padding:26px 22px 20px;border-radius:var(--r);background:var(--card);border:1px solid var(--line)}
+.exp::before{content:"“";position:absolute;top:-6px;left:16px;font:800 64px/1 Manrope,sans-serif;color:var(--acc);opacity:.5}
+.exp h3{font-size:17px;margin:0 0 8px}.exp blockquote{margin:0;font-size:16px}.exp footer{margin-top:12px;font-size:14px;font-weight:700;color:var(--muted)}
+.pasos{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;counter-reset:p}
+.pasos li{counter-increment:p;border:2px solid var(--ink);border-radius:var(--r);padding:20px;background:var(--card)}
+.pasos li::before{content:counter(p);display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--ink);color:var(--bg);font:800 18px Manrope,sans-serif;margin-bottom:10px}
+.pasos h3{font-size:18px}.pasos p{margin:0;color:var(--muted);font-size:15px}
+@media(max-width:900px){.pasos{grid-template-columns:1fr 1fr}}@media(max-width:520px){.pasos{grid-template-columns:1fr}}
+.dark{background:var(--ink);color:var(--bg)}.dark .lead{color:color-mix(in srgb,var(--bg) 80%,var(--ink))}.dark .btn{background:var(--bg);color:var(--ink);border-color:var(--bg)}.dark .btn.alt{background:transparent;color:var(--bg)}
+.tbg{background:color-mix(in srgb,var(--lav) 45%,var(--bg))}
+.tips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}@media(max-width:760px){.tips{grid-template-columns:1fr}}
+.foto{border:2px solid var(--ink);border-radius:var(--r);overflow:hidden;background:linear-gradient(135deg,var(--lav),var(--sky));aspect-ratio:4/3;display:grid;place-items:center;text-align:center;color:var(--muted);padding:0}
+.foto img{width:100%;height:100%;object-fit:cover;display:block}.foto span{padding:24px}
+.foot{background:var(--grad);border-top:1px solid var(--line)}.foot .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px;align-items:center}
+.foot nav{display:flex;flex-wrap:wrap;gap:8px}.foot nav a{min-height:44px;display:inline-flex;align-items:center;padding:0 14px;border-radius:999px;background:var(--card);border:1px solid var(--line);text-decoration:none;font-weight:600;font-size:14px}
+@media(max-width:760px){.phero .wrap{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<a href="#main" class="skip">Saltar al contenido</a>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="index.html" aria-label="Más Mujeres en las TICs, inicio"><b>MMT</b><small>Más Mujeres en las TICs<br>de Duoc UC</small></a>
+    <button class="menu" id="menuBtn" aria-expanded="false" aria-controls="nav" aria-label="Abrir menú">☰</button>
+    <nav class="nav" id="nav" aria-label="Principal"><a href="index.html">Inicio</a><a href="conocenos.html">Conócenos</a><a href="talleres.html">Talleres</a><a href="voluntariado.html">Voluntariado</a><a href="sedes.html">Sedes</a><a href="academia.html">Academia STEAM</a><a href="mentorias.html">Mentorías</a><a href="agenda.html">Agenda</a><a href="app.html" style="border:2px solid var(--ink)">Acceso comunidad</a></nav>
+  </div>
+</header>
+<main id="main">
+
+<section class="phero">
+  <div class="wrap">
+    <div>
+      <p class="tag">Comunidad MMT · Región Metropolitana</p>
+      <h1>Más Mujeres en las TICs en el Liceo Politécnico Andes</h1>
+      <p class="lead">El Liceo Politécnico Andes es parte de la red de sedes de Más Mujeres en las TICs. Aquí reunimos su página, su equipo y lo que han creado.</p>
+      <div class="cta"><a class="btn" href="#pagina">Ver su página</a><a class="btn alt" href="sedes.html">Ver en el mapa de sedes</a></div>
+    </div>
+    <div class="foto" id="fotoLpa"><span>Aquí irá la foto del equipo MMT del Liceo Politécnico Andes.<br>Las líderes la suben desde Acceso comunidad.</span></div>
+  </div>
+</section>
+
+<section class="band" id="pagina">
+  <div class="wrap">
+    <div class="sec-h"><div><h2>Página MMT del LPA</h2><p class="lead">El espacio que el equipo del liceo creó para su comunidad.</p></div></div>
+    <div class="grid" id="lpaGrid"><div class="vacio">Cargando…</div></div>
+  </div>
+</section>
+
+<section class="band tbg" id="mas" hidden>
+  <div class="wrap">
+    <h2>Material y experiencias del LPA</h2>
+    <div class="grid" id="masGrid" style="margin-top:22px"></div>
+  </div>
+</section>
+
+<section class="band dark">
+  <div class="wrap">
+    <h2>¿Eres parte del LPA?</h2>
+    <p class="lead">Crea tu cuenta en Acceso comunidad, elige la sede Liceo Politécnico Andes y súmate a las actividades del programa.</p>
+    <div class="cta"><a class="btn" href="app.html">Unirme a la comunidad</a><a class="btn alt" href="academia.html">Ir a la Academia STEAM</a></div>
+  </div>
+</section>
+
+</main>
+<footer class="band foot">
+  <div class="wrap">
+    <div><strong>Más Mujeres en las TICs · Duoc UC</strong><br><a href="mailto:mujerestic@duoc.cl">mujerestic@duoc.cl</a></div>
+    <nav aria-label="Espacios MMT"><a href="conocenos.html">Conócenos</a><a href="talleres.html">Talleres</a><a href="voluntariado.html">Voluntariado</a><a href="sedes.html">Sedes</a><a href="academia.html">Academia STEAM</a><a href="mentorias.html">Mentorías</a><a href="agenda.html">Agenda</a><a href="lpa.html">MMT en el LPA</a></nav>
+  </div>
+</footer>
+<script>
+const SUPABASE_URL="https://ddfeunxpdcedkowkqjba.supabase.co";
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const okUrl=u=>/^https:\/\//.test(u||"");
+let KEY=null;
+async function clave(){if(KEY)return KEY;const h=await(await fetch("./index.html",{cache:"no-store"})).text();const k=(h.match(/const SUPABASE_KEY="([^"]+)"/)||[])[1];if(!k||k.startsWith("PEGA_"))throw new Error("sin clave");return KEY=k}
+async function leer(tabla,q){const k=await clave();const r=await fetch(`${SUPABASE_URL}/rest/v1/${tabla}?${q}`,{headers:{apikey:k,Authorization:"Bearer "+k}});if(!r.ok)throw new Error("HTTP "+r.status);return r.json()}
+async function recursos(secciones){return leer("recursos","select=*&publicado=eq.true&seccion=in.("+secciones.join(",")+")&order=destacado.desc,creado_en.desc")}
+/* Canva (diseños y sitios) y YouTube se pueden mostrar dentro de la página */
+function embedDe(u){try{const x=new URL(u);
+  if(/(^|\.)canva\.com$/.test(x.hostname)&&/^\/design\/[^/]+\/[^/]+\/view/.test(x.pathname))return"https://www.canva.com"+x.pathname.replace(/\/+$/,"")+"?embed";
+  if(/\.canva\.site$/.test(x.hostname))return x.href;
+  if(/(^|\.)youtube\.com$/.test(x.hostname)&&x.searchParams.get("v"))return"https://www.youtube-nocookie.com/embed/"+encodeURIComponent(x.searchParams.get("v"));
+  if(x.hostname==="youtu.be")return"https://www.youtube-nocookie.com/embed"+x.pathname}catch(e){}return null}
+const donde=u=>{try{const h=new URL(u).hostname;return/canva/.test(h)?"Canva":/youtu/.test(h)?"YouTube":/github/.test(h)?"GitHub":/drive\.google|docs\.google/.test(h)?"Google Drive":/tinkercad/.test(h)?"Tinkercad":h.replace(/^www\./,"")}catch(e){return""}};
+function tarjetaCanva(r,grande){const e=okUrl(r.url)?embedDe(r.url):null;
+  return`<article class="cv${grande?" big":""}"><div class="prev"${e?` data-src="${esc(e)}"`:""}><b>MMT</b>${e?`<button class="btn ver" type="button">Ver aquí</button>`:""}</div>
+  <div class="tx"><h3>${esc(r.titulo)}</h3>${r.descripcion?`<p>${esc(r.descripcion)}</p>`:""}${okUrl(r.url)?`<a href="${esc(r.url)}" target="_blank" rel="noopener">Abrir en ${esc(donde(r.url))} ↗</a>`:""}</div></article>`}
+function tarjetaMaterial(r){
+  return`<article class="card mat"><div class="chips">${r.categoria?`<span class="chip">${esc(r.categoria)}</span>`:""}${r.formato?`<span class="chip s">${esc(r.formato)}</span>`:""}${r.nivel?`<span class="chip p">${esc(r.nivel)}</span>`:""}</div>
+  <h3>${esc(r.titulo)}</h3>${r.descripcion?`<p>${esc(r.descripcion)}</p>`:""}${r.autora||r.sede?`<p class="note">${esc([r.autora,r.sede&&"Sede "+r.sede].filter(Boolean).join(" · "))}</p>`:""}
+  ${okUrl(r.url)?`<a class="btn" href="${esc(r.url)}" target="_blank" rel="noopener">Abrir material ↗</a>`:""}</article>`}
+function tarjetaExp(r){return`<figure class="exp"><h3>${esc(r.titulo)}</h3><blockquote>${esc(r.descripcion||"")}</blockquote><footer>${esc([r.autora,r.sede&&"Sede "+r.sede].filter(Boolean).join(" · "))}</footer>${okUrl(r.url)?`<a href="${esc(r.url)}" target="_blank" rel="noopener" style="font-weight:700;font-size:14px">Ver más ↗</a>`:""}</figure>`}
+document.addEventListener("click",e=>{const b=e.target.closest(".ver");if(!b)return;const p=b.closest(".prev");const f=document.createElement("iframe");
+  f.src=p.dataset.src;f.title="Vista de "+(p.parentElement.querySelector("h3")||{}).textContent;f.loading="lazy";f.allowFullscreen=true;f.allow="fullscreen";p.innerHTML="";p.appendChild(f)});
+const mb=document.getElementById("menuBtn"),nav=document.getElementById("nav");
+mb.addEventListener("click",()=>{const o=nav.classList.toggle("open");mb.setAttribute("aria-expanded",o)});
+const sinConexion=el=>{document.getElementById(el).innerHTML=`<div class="vacio">No pudimos cargar el contenido en este momento. Intenta de nuevo más tarde.</div>`};
+
+const $=id=>document.getElementById(id);
+const SEDE="Liceo Politécnico Andes";
+(async()=>{try{const [d,f]=await Promise.all([recursos(["lpa"]),leer("fotos_sedes","select=url&sede=eq."+encodeURIComponent(SEDE)).catch(()=>[])]);
+  if(f[0]&&okUrl(f[0].url))$("fotoLpa").innerHTML=`<img src="${esc(f[0].url)}" alt="Equipo MMT del Liceo Politécnico Andes">`;
+  const pag=d.filter(x=>x.tipo==="canva"||x.tipo==="enlace"),mas=d.filter(x=>x.tipo!=="canva"&&x.tipo!=="enlace");
+  $("lpaGrid").innerHTML=pag.length?pag.map((x,i)=>tarjetaCanva(x,i===0)).join(""):`<div class="vacio">Muy pronto podrás ver aquí la página MMT del Liceo Politécnico Andes.</div>`;
+  if(mas.length){$("mas").hidden=false;$("masGrid").innerHTML=mas.map(x=>x.tipo==="experiencia"?tarjetaExp(x):tarjetaMaterial(x)).join("")}
+}catch(e){sinConexion("lpaGrid")}})();
+</script>
+</body>
+</html>
