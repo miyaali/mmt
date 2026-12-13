@@ -82,6 +82,24 @@ a{color:inherit}.wrap{width:min(1200px,100% - 2*max(5vw,16px));margin-inline:aut
 .foot{background:var(--grad);border-top:1px solid var(--line)}.foot .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px;align-items:center}
 .foot nav{display:flex;flex-wrap:wrap;gap:8px}.foot nav a{min-height:44px;display:inline-flex;align-items:center;padding:0 14px;border-radius:999px;background:var(--card);border:1px solid var(--line);text-decoration:none;font-weight:600;font-size:14px}
 @media(max-width:760px){.phero .wrap{grid-template-columns:1fr}}
+
+.duo{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(20px,4vw,48px);align-items:start}@media(max-width:860px){.duo{grid-template-columns:1fr}}
+.pasos.tres{grid-template-columns:repeat(3,minmax(0,1fr))}@media(max-width:860px){.pasos.tres{grid-template-columns:1fr}}
+.check{list-style:none;padding:0;margin:14px 0;display:grid;gap:10px}.check li{position:relative;padding-left:30px}.check li::before{content:"✦";position:absolute;left:4px;top:0;color:var(--acc);font-weight:800}
+.prog{display:flex;flex-direction:column;gap:8px}.prog h3,.tall h3{margin:4px 0 0}.prog p,.tall p{margin:0;color:var(--muted);font-size:15px}.tall{display:flex;flex-direction:column;gap:8px}
+.obj .card b{font-size:30px}.obj .card h3{margin:8px 0 6px}.obj .card p{margin:0;color:var(--muted);font-size:15px}
+.crono{list-style:none;padding:0;margin:24px 0 0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;counter-reset:c}
+.crono li{border:2px solid var(--ink);border-radius:var(--r);background:var(--card);padding:16px;display:flex;flex-direction:column;gap:6px}.crono b{font:800 20px Manrope,sans-serif;color:var(--acc)}.crono span{font-size:14px;font-weight:600}
+@media(max-width:1000px){.crono{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:560px){.crono{grid-template-columns:1fr 1fr}}
+.ses{display:grid;gap:12px;margin-top:22px}.ses details{border:2px solid var(--ink);border-radius:var(--r);background:var(--card);padding:0 22px}
+.ses summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:14px;min-height:64px;font:800 19px Manrope,sans-serif}.ses summary::-webkit-details-marker{display:none}
+.ses summary b{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--ink);color:var(--bg);flex:none}
+.ses summary::after{content:"+";margin-left:auto;font-size:24px}.ses details[open] summary::after{content:"–"}
+.ses details>*:not(summary){max-width:75ch}.ses details[open]{padding-bottom:18px}.ses h4{margin:14px 0 4px;font:800 16px Manrope,sans-serif}.ses p{margin:0}
+.mini{margin:8px 0 14px;padding-left:20px;display:grid;gap:6px}
+.prog .chip,.tall .chip{align-self:flex-start}.grid.obj,.grid.progs{grid-template-columns:repeat(4,minmax(0,1fr))}@media(max-width:1000px){.grid.obj,.grid.progs{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.grid.obj,.grid.progs{grid-template-columns:1fr}}
+.curso{display:grid;grid-template-columns:1fr auto;gap:20px;align-items:center;border:2px solid var(--ink);border-radius:var(--r);background:var(--card);padding:clamp(20px,3vw,32px);box-shadow:8px 8px 0 var(--ink)}
+.curso h3{font-size:24px;margin:6px 0}.curso p{margin:0;color:var(--muted)}@media(max-width:760px){.curso{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -115,6 +133,19 @@ a{color:inherit}.wrap{width:min(1200px,100% - 2*max(5vw,16px));margin-inline:aut
   digitalWrite(13, LOW);
   delay(500);
 }</pre>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="cursos">
+  <div class="wrap">
+    <h2>Cursos</h2>
+    <p class="lead">Programas completos, con sesiones, actividades y certificación.</p>
+    <div class="curso" style="margin-top:22px">
+      <div><span class="chip">Inteligencia artificial</span> <span class="chip s">4 sesiones</span> <span class="chip p">Con WOM</span>
+        <h3>Avanza al Futuro: tu co-piloto de IA para la universidad</h3>
+        <p>Usa la IA generativa de forma estratégica y ética: prompting, detección de errores, tutores con IA y ética, con un desafío final y premios.</p></div>
+      <a class="btn" href="avanza.html">Ver el curso</a>
     </div>
   </div>
 </section>
@@ -169,7 +200,7 @@ a{color:inherit}.wrap{width:min(1200px,100% - 2*max(5vw,16px));margin-inline:aut
 <footer class="band foot">
   <div class="wrap">
     <div><strong>Más Mujeres en las TICs · Duoc UC</strong><br><a href="mailto:mujerestic@duoc.cl">mujerestic@duoc.cl</a></div>
-    <nav aria-label="Espacios MMT"><a href="conocenos.html">Conócenos</a><a href="talleres.html">Talleres</a><a href="voluntariado.html">Voluntariado</a><a href="sedes.html">Sedes</a><a href="academia.html">Academia STEAM</a><a href="mentorias.html">Mentorías</a><a href="agenda.html">Agenda</a><a href="lpa.html">MMT en el LPA</a></nav>
+    <nav aria-label="Espacios MMT"><a href="conocenos.html">Conócenos</a><a href="talleres.html">Talleres</a><a href="voluntariado.html">Voluntariado</a><a href="sedes.html">Sedes</a><a href="academia.html">Academia STEAM</a><a href="mentorias.html">Mentorías</a><a href="agenda.html">Agenda</a><a href="lpa.html">Más Mujeres LPA</a></nav>
   </div>
 </footer>
 <script>
